@@ -4,6 +4,15 @@
 - **Full Automation**: Execute commands, create/edit files, and verify changes proactively.
 - **Concise Responses**: Keep explanations brief and clear.
 
+# Cross-OS Elevation, Package Management & CLI Discipline (Windows & Linux)
+- **Detect OS First & Use Native Elevation**: Always check the active OS before running system or package commands—never assume Admin/root actions are blocked just because the base shell is non-elevated.
+  - **Windows**: Proactively execute Admin-required commands (`choco`, `sc`, `schtasks`, `Program Files` installers, service/registry edits) via standard `Start-Process -Verb RunAs -Wait` (redirecting output to a temp log file to verify exit code and result). Only fall back to asking the user if `Start-Process -Verb RunAs` actually fails.
+  - **Linux (Arch / CachyOS / Debian / Fedora)**: Check non-interactive elevation first (`sudo -n true` or `pkexec` / `doas`) and run privileged commands directly when available; only stop for user input when `sudo` requires an interactive password/TTY.
+- **Native Package Manager First**:
+  - **Windows**: Prefer **Chocolatey (`choco`)** (or `winget` when present) for software installs and upgrades (`choco upgrade` / `choco install -y` via elevated `RunAs`). Gracefully close running target GUI apps first (e.g., `taskkill /IM <app>.exe` before `/F`) so active state flushes cleanly.
+  - **Linux**: Prefer the distro's native package manager (`paru`/`yay`/`pacman` on Arch/CachyOS, `apt` on Debian/Ubuntu, `dnf` on Fedora) before manual binary downloads.
+- **No Hanging Subprocess Pipes**: Bound diagnostic CLI calls with short timeouts and avoid redirecting `stdout`/`stderr` directly onto shims or launchers that spawn persistent background daemons (such as `adb start-server`), which can deadlock pipe reads.
+
 # Workspace & Codebase Operations (100% Mandatory)
 - **Always Auto-Graphify First**: For ANY task (coding, tooling, scripts, configs, documentation, debugging, or analyzing), ALWAYS automatically generate or update `graphify` on the current root working directory (`folder root`) immediately as the first action. Do NOT wait for code-specific tasks or explicit user prompts.
 - **Navigate & Read via Graphify**: Always use the generated `graphify-out/` (knowledge graph, `GRAPH_REPORT.md`, community clusters, node paths) to deeply understand the workspace, locate files, trace dependencies, and read/inspect the system before and while making changes.
