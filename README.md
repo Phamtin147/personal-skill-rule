@@ -35,10 +35,11 @@ personal-skill-rule/
 ├── rules/                      # BỘ QUY TẮC TOÀN CỤC (GLOBAL AUTONOMOUS RULES)
 │   ├── GEMINI_GLOBAL_RULES.md  # Quy tắc tối cao: Zero Option Modals, Full Automation, Auto-Graphify
 │   ├── code_ui_craft_standard.md # Chuẩn mực đọc code qua Graphify, UI/UX Craft và Soi ảnh chụp
+│   ├── fpt_capstone_team_profile.md # Hồ sơ cá nhân (Phạm Trung Tín), nhóm KLTN 3 thành viên & đề tài EdgeFin
 │   ├── ANIME_SUB_RULES.md      # Quy tắc dịch thuật, ma trận xưng hô chéo anime và ghi công
 │   └── creative_ui_scrollytelling.md # Chuẩn mực web cuộn scrollytelling Awwwards (GSAP + WebGL)
 ├── graphify-out/               # ĐỒ THỊ TRI THỨC CODEBASE TOÀN DIỆN
-│   ├── graph.json              # 2.964 nodes, 6.096 edges, 173 cụm kiến trúc AST
+│   ├── graph.json              # 6.820 nodes, 9.795 edges, 434 cụm kiến trúc AST
 │   └── manifest.json           # Danh mục định danh quan hệ toàn bộ kho lưu trữ
 ├── engine/                     # Bóc tách âm thanh và chép lời thoại Anime
 │   ├── transcribe.py           # Core script: Demucs (tách nhạc) + Faster-Whisper (nhận diện giọng)
