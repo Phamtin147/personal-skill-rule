@@ -52,3 +52,19 @@
   - **100% MUST backup FULL files and directories** (dereference every symlink into complete, standalone local copies).
   - Never push shallow symlinks or empty links pointing to external sources that could be deleted or made private in the future.
   - Every script, asset, template, and reference document must be committed in full so the repository is 100% autonomous, durable, and functional on any new system without external dependencies.
+- **Auto-Sync & Push Game Saves (`backup-game-save`)**: Whenever any task involves PC games (installing, modding, Vietnamese patching, INI/config tuning, troubleshooting, trainers, or moving between PCs), **ALWAYS automatically discover/update the latest game saves and non-sensitive configs** in `C:\Users\Amtia\.gemini\antigravity\scratch\backup-game-save` (updating `backup.ps1`, `restore.ps1`, and `README.md` if it is a new game, additive `/E` sync, zero symlinks, excluding logs/crashes/shader caches/tokens) and **commit + push to `https://github.com/Phamtin147/backup-game-save` (`main`)** without waiting to be asked.
+
+# Personal GitHub Repositories & Cross-OS Sync Map (`Phamtin147`)
+- **Auto-Target Without Asking**: Whenever the user asks to update, add, pull, sync, or back up skills, rules, dotfiles, wallpapers, game saves, or subtitles without pasting a URL, immediately resolve to the matching repository under `https://github.com/Phamtin147`:
+  | Purpose / Trigger | Repository (`main`) | Cross-OS Local & Sync Paths |
+  | :--- | :--- | :--- |
+  | **Skills & Global Rules (Primary Hub)** | `https://github.com/Phamtin147/personal-skill-rule` | Clone: `C:\Users\Amtia\personal-skill-rule` (Win) / `~/personal-skill-rule` (Linux). Sync: `~/.gemini/GEMINI.md` <-> `rules/GEMINI_GLOBAL_RULES.md` (keep repo copy clean of machine-local blocks); `~/.gemini/config/plugins/personal-skill-rule/` <-> `skills/`, `rules/`, `assets/` (preserve plugin YAML frontmatter). |
+  | **CachyOS Dotfiles & Wallpapers** | `https://github.com/Phamtin147/back-up-dotfile-personal-cachyos` | Linux dotfiles, configs, and `wallpapers/` collection. |
+  | **CachyOS Hyprland Dotfiles** | `https://github.com/Phamtin147/back-up-dotfile-personal-cachyos-hyperland` | Hyprland-specific Linux config backup. |
+  | **Game Saves Backup** | `https://github.com/Phamtin147/backup-game-save` | Cross-OS game save backups. |
+  | **Anime / Movie VietSub** | `https://github.com/Phamtin147/sub-film-vietnamese` | `F:/sub-film-vietnamese` (Win) / `/run/media/amtia/games/sub-film-vietnamese` (Linux). |
+  | **Personal Utilities & Scripts** | `https://github.com/Phamtin147/tool` | Personal helper tools and scripts (`personal-rainmeter-skin` for Rainmeter). |
+  | **FPT PRM Practical Exam** | `https://github.com/Phamtin147/PE-PRM-393` | Flutter + Firebase exam repository. |
+- **Sync Discipline (Windows & Linux)**:
+  - **Push / Update**: Update both the active `~/.gemini/` files and the local clone `personal-skill-rule`, verify standalone full files (no symlinks), commit, and push to `origin main`.
+  - **Pull / Bootstrap**: Pull `origin main` (or `git clone` if missing) and sync `rules/GEMINI_GLOBAL_RULES.md` -> `~/.gemini/GEMINI.md` plus `skills/`, `rules/`, `assets/` -> `~/.gemini/config/plugins/personal-skill-rule/`.
