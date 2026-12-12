@@ -29,17 +29,23 @@ description: "Authoritative student profile, 3-member FPT University Capstone Pr
   - Không tự ý bịa thêm thành viên thứ 4 hoặc thay đổi cơ sở học (luôn là **Đại học FPT Cơ sở Quy Nhơn**).
 
 ## 3. Thông tin Đề tài Khóa luận Tốt nghiệp (Capstone Project — KLTN)
+- **Repository chính (Tag: `đồ án`)**: `https://github.com/Phamtin147/EdgeFin` (Branch: `main`, Local: `~/.gemini/antigravity/scratch/EdgeFin` trên Windows / `~/EdgeFin` trên Linux)
 - **Học kỳ**: `Spring 2027`
-- **Quy mô nhóm**: `03 thành viên`
+- **Quy mô nhóm**: `03 thành viên` (Chuyên ngành SE — xác nhận Phương án 1 với FUQN: giữ 03 thành viên và triển khai 04 hạng mục AI cốt lõi on-device)
 - **Tên viết tắt (Abbreviation)**: `EdgeFin`
 - **Tên tiếng Anh (English Title)**: `EdgeFin: Privacy-First Personal Expense Management via On-Device AI and Event-Driven Notification Parsing`
 - **Tên tiếng Việt (Vietnamese Title)**: `EdgeFin: Hệ thống Quản lý Chi tiêu Cá nhân Bảo mật ứng dụng AI On-Device và Phân tích Thông báo Tự động`
 - **Project Tags**: `Personal Finance`, `Expense Management`, `On-Device AI`, `Edge AI`, `Vector Database`, `Mobile Application`, `NLP`, `Event-Driven`, `FinTech`, `Privacy-First`
-- **Trụ cột kỹ thuật cốt lõi**:
-  1. **Zero-API Event-Driven Notification Interception**: Bắt sự kiện thông báo ngân hàng, ví điện tử và SMS ở tầng OS (không cần API ngân hàng, không polling chạy ngầm 24/24 gây hao pin), tích hợp hàng đợi cục bộ, đối soát timestamp và chống trùng lặp cho máy bị delay thông báo.
-  2. **On-Device Lightweight AI Parsing**: Tự fine-tune và lượng tử hóa (quantize) model NLP/SLM nhẹ chạy trực tiếp trên thiết bị để tách số tiền, biến động số dư, thương hiệu và tự phân loại danh mục chi tiêu — đảm bảo bảo mật dữ liệu tài chính (privacy-by-design, không gửi nội dung thông báo thô lên server bên thứ 3).
-  3. **Embedded Local Vector Database & RAG**: Lưu vector embeddings giao dịch trong Vector DB nhúng ngay trên máy để tìm kiếm ngữ nghĩa offline, hỏi đáp trợ lý tài chính cá nhân, phát hiện chi tiêu bất thường và dự báo ngân sách.
-  4. **Tính năng mở rộng & Kiến trúc hệ thống**: Nhập tay nhanh, OCR hóa đơn, nhập giọng nói cho tiền mặt; quản lý đa ví, hạn mức ngân sách, mục tiêu tiết kiệm; đồng bộ cloud mã hóa đầu cuối (E2E encrypted sync), ví nhóm/chia tiền, và Web Admin quản lý schema thông báo cùng cập nhật OTA cho model nhẹ.
+- **Trụ cột kỹ thuật & 04 Mô-đun AI cốt lõi**:
+  1. **Zero-API Event-Driven Notification Interception**: Bắt sự kiện thông báo ngân hàng, ví điện tử và SMS ở tầng OS qua Native Android `NotificationListenerService` (Kotlin) không polling 24/24, tích hợp hàng đợi cục bộ `WorkManager`, đối soát timestamp và chống trùng lặp SHA-256 cho máy bị delay thông báo.
+  2. **AI Module 1 — Two-Stage On-Device Vietnamese Financial IE & Categorization**: Bộ dữ liệu ẩn danh `EdgeFin-VN-FinNotif` (10.000+ mẫu từ 12+ ngân hàng/ví điện tử VN + tập unseen-bank holdout); Tầng 1 Gatekeeper Classifier (`INT8 ONNX`, `< 15 ms`) lọc OTP/quảng cáo; Tầng 2 fine-tuned SLM (`LoRA/QLoRA`, `GGUF Q4_K_M`) kèm tầng dự phòng Distilled Encoder (`INT8`) cho máy RAM thấp, trích xuất JSON chuẩn hóa + Active Learning cục bộ qua bộ nhớ vector.
+  3. **AI Module 2 — Embedded Local Vector Database & Hybrid Offline Financial RAG**: Embedding đa ngữ lượng tử hóa lưu trong `SQLite-vec` / `ObjectBox` HNSW nằm trong `SQLCipher` (`AES-256`), kết hợp truy vấn SQL xác định (tránh ảo giác số học) + tìm kiếm ngữ nghĩa Vector + tổng hợp trả lời tiếng Việt hoàn toàn offline (chạy được cả ở Airplane Mode).
+  4. **AI Module 3 — Real-Time Spending Anomaly Detection & Cash-Flow Forecasting**: Phát hiện bất thường cục bộ (Isolation Forest + Modified Z-Score theo danh mục/thương hiệu) và dự báo dòng tiền / tốc độ tiêu ngân sách cuối tháng (LightGBM / Seasonal Exponential Smoothing ONNX).
+  5. **AI Module 4 & Hệ sinh thái mở rộng**: Quét hóa đơn bán lẻ (On-Device Receipt OCR + structured extraction) và nhập liệu bằng giọng nói tiếng Việt cho tiền mặt; quản lý đa ví, ngân sách, mục tiêu tiết kiệm; đồng bộ cloud mã hóa đầu cuối zero-knowledge (`AES-256-GCM`), ví nhóm/chia tiền, và Web Admin Portal đóng vai trò Model Registry quản lý cập nhật OTA (`SHA-256`) theo cấu hình thiết bị.
+- **Phân công phụ trách chuẩn (03 thành viên)**:
+  - **Phạm Trung Tín (`QE190087`)**: AI/ML Pipeline (Dataset, Fine-tuning/Quantization, Vector DB & Offline Hybrid RAG, Anomaly & Forecasting) và Kiến trúc hệ thống.
+  - **Phạm Huỳnh Sum (`QE190117`)**: Flutter Mobile App UI/UX, Native Android Event-Driven Listener & Queue, Receipt OCR & Voice Input, `SQLCipher`.
+  - **Lê Kiên Cường (`HE191111`)**: Backend E2E Encrypted Sync, Ví nhóm/chia tiền, Web Admin Model Registry (MLOps OTA), CI/CD & kiểm thử bảo mật/QA.
 
 ## 4. Quy tắc Tự động Điền & Đồng bộ
 - **Đồ án nhóm / KLTN**: Tự động điền đầy đủ bảng 03 thành viên (Phạm Trung Tín làm Trưởng nhóm), tên trường, cơ sở Quy Nhơn, học kỳ `Spring 2027` và thông tin đề tài `EdgeFin` vào trang bìa, header/footer tài liệu, SRS/SDD/WBS, slide thuyết trình, kịch bản video demo, README và email mà không cần hỏi lại người dùng.

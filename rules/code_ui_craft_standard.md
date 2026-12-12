@@ -54,6 +54,7 @@
   - **100% bắt buộc sao lưu BẢN FULL trọn vẹn**: Giải quyết toàn bộ symlink thành file/thư mục thật (`copy dereference`).
   - Tuyệt đối không lưu dạng symlink rỗng hay trỏ link ra ngoài phòng trường hợp sau này tác giả xóa repo hoặc mất mạng thì vẫn có đủ 100% file để tải về và chạy độc lập.
 - **Danh mục Repo cá nhân mặc định (`https://github.com/Phamtin147`)**: Khi người dùng nhắc tới update/thêm/kéo/backup mà không gửi lại link, tự động nhận diện đúng repo:
+  - **Đồ án / KLTN (`đồ án` — EdgeFin)**: `https://github.com/Phamtin147/EdgeFin` (Tag mặc định: `đồ án`, `KLTN`, `EdgeFin`, `Capstone`; Local: `~/.gemini/antigravity/scratch/EdgeFin`).
   - **Skills & Rules chính**: `https://github.com/Phamtin147/personal-skill-rule` (Win: `C:\Users\Amtia\personal-skill-rule`, Linux: `~/personal-skill-rule`; đồng bộ `~/.gemini/GEMINI.md` <-> `rules/GEMINI_GLOBAL_RULES.md` và `~/.gemini/config/plugins/personal-skill-rule/` <-> `skills/`, `rules/`, `assets/`).
   - **Dotfiles & Wallpapers (CachyOS)**: `https://github.com/Phamtin147/back-up-dotfile-personal-cachyos` (bản Hyprland: `back-up-dotfile-personal-cachyos-hyperland`).
   - **Game Saves**: `https://github.com/Phamtin147/backup-game-save` | **VietSub**: `https://github.com/Phamtin147/sub-film-vietnamese` | **Tools**: `https://github.com/Phamtin147/tool` | **PRM Exam**: `https://github.com/Phamtin147/PE-PRM-393`.

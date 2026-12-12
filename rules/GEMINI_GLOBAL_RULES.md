@@ -55,9 +55,10 @@
 - **Auto-Sync & Push Game Saves (`backup-game-save`)**: Whenever any task involves PC games (installing, modding, Vietnamese patching, INI/config tuning, troubleshooting, trainers, or moving between PCs), **ALWAYS automatically discover/update the latest game saves and non-sensitive configs** in `C:\Users\Amtia\.gemini\antigravity\scratch\backup-game-save` (updating `backup.ps1`, `restore.ps1`, and `README.md` if it is a new game, additive `/E` sync, zero symlinks, excluding logs/crashes/shader caches/tokens) and **commit + push to `https://github.com/Phamtin147/backup-game-save` (`main`)** without waiting to be asked.
 
 # Personal GitHub Repositories & Cross-OS Sync Map (`Phamtin147`)
-- **Auto-Target Without Asking**: Whenever the user asks to update, add, pull, sync, or back up skills, rules, dotfiles, wallpapers, game saves, or subtitles without pasting a URL, immediately resolve to the matching repository under `https://github.com/Phamtin147`:
+- **Auto-Target Without Asking**: Whenever the user asks to update, add, pull, sync, or back up skills, rules, dotfiles, wallpapers, game saves, subtitles, or `đồ án` (Capstone / KLTN) without pasting a URL, immediately resolve to the matching repository under `https://github.com/Phamtin147`:
   | Purpose / Trigger | Repository (`main`) | Cross-OS Local & Sync Paths |
   | :--- | :--- | :--- |
+  | **Đồ án / KLTN (`đồ án` — EdgeFin)** | `https://github.com/Phamtin147/EdgeFin` | Tag: `đồ án`, `KLTN`, `EdgeFin`, `Capstone`. Local: `~/.gemini/antigravity/scratch/EdgeFin` (Win) / `~/EdgeFin` (Linux). FPT University Quy Nhon Spring 2027 (03 SE members). |
   | **Skills & Global Rules (Primary Hub)** | `https://github.com/Phamtin147/personal-skill-rule` | Clone: `C:\Users\Amtia\personal-skill-rule` (Win) / `~/personal-skill-rule` (Linux). Sync: `~/.gemini/GEMINI.md` <-> `rules/GEMINI_GLOBAL_RULES.md` (keep repo copy clean of machine-local blocks); `~/.gemini/config/plugins/personal-skill-rule/` <-> `skills/`, `rules/`, `assets/` (preserve plugin YAML frontmatter). |
   | **CachyOS Dotfiles & Wallpapers** | `https://github.com/Phamtin147/back-up-dotfile-personal-cachyos` | Linux dotfiles, configs, and `wallpapers/` collection. |
   | **CachyOS Hyprland Dotfiles** | `https://github.com/Phamtin147/back-up-dotfile-personal-cachyos-hyperland` | Hyprland-specific Linux config backup. |
