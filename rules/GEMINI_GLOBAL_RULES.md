@@ -48,10 +48,10 @@
   - Không nhúng mã HTML thô (`<br>`, `<b>`, `<span>`) vào bên trong nhãn node.
 
 # Backup & Repository Push Standards (100% Full Self-Contained)
-- **Always Full Standalone Backup**: Whenever pushing or backing up skills, rules, dotfiles, or configurations to Git repositories:
+- **Always Full Standalone Backup (Zero External Link Dependency)**: Whenever pushing, adding, or backing up skills, rules, MCP servers, dotfiles, or configurations to Git repositories:
   - **100% MUST backup FULL files and directories** (dereference every symlink into complete, standalone local copies).
-  - Never push shallow symlinks or empty links pointing to external sources that could be deleted or made private in the future.
-  - Every script, asset, template, and reference document must be committed in full so the repository is 100% autonomous, durable, and functional on any new system without external dependencies.
+  - Never rely on shallow symlinks, external GitHub links, or npm links that the user would have to remember or that upstream authors could delete/make private later.
+  - Every skill, rule, asset, template, reference doc, AND external MCP server package (e.g., bundled offline tarball under `mcp-servers/<name>/`, such as `mcp-servers/rea/rea-agents-7.2.0.tgz`) plus cross-OS installers (`setup-windows.ps1`, `setup-linux.sh`) MUST be committed inside `Phamtin147/personal-skill-rule` so cloning ONLY this repo is 100% sufficient to install everything on any new Windows or Linux machine.
 - **Auto-Sync & Push Game Saves (`backup-game-save`)**: Whenever any task involves PC games (installing, modding, Vietnamese patching, INI/config tuning, troubleshooting, trainers, or moving between PCs), **ALWAYS automatically discover/update the latest game saves and non-sensitive configs** in `C:\Users\Amtia\.gemini\antigravity\scratch\backup-game-save` (updating `backup.ps1`, `restore.ps1`, and `README.md` if it is a new game, additive `/E` sync, zero symlinks, excluding logs/crashes/shader caches/tokens) and **commit + push to `https://github.com/Phamtin147/backup-game-save` (`main`)** without waiting to be asked.
 
 # Personal GitHub Repositories & Cross-OS Sync Map (`Phamtin147`)
@@ -59,7 +59,7 @@
   | Purpose / Trigger | Repository (`main`) | Cross-OS Local & Sync Paths |
   | :--- | :--- | :--- |
   | **Đồ án / KLTN (`đồ án` — EdgeFin)** | `https://github.com/Phamtin147/EdgeFin` | Tag: `đồ án`, `KLTN`, `EdgeFin`, `Capstone`. Local: `~/.gemini/antigravity/scratch/EdgeFin` (Win) / `~/EdgeFin` (Linux). FPT University Quy Nhon Spring 2027 (03 SE members). |
-  | **Skills & Global Rules (Primary Hub)** | `https://github.com/Phamtin147/personal-skill-rule` | Clone: `C:\Users\Amtia\personal-skill-rule` (Win) / `~/personal-skill-rule` (Linux). Sync: `~/.gemini/GEMINI.md` <-> `rules/GEMINI_GLOBAL_RULES.md` (keep repo copy clean of machine-local blocks); `~/.gemini/config/plugins/personal-skill-rule/` <-> `skills/`, `rules/`, `assets/` (preserve plugin YAML frontmatter). |
+  | **Skills, Rules & Bundled MCP Hub** | `https://github.com/Phamtin147/personal-skill-rule` | Clone: `C:\Users\Amtia\personal-skill-rule` (Win) / `~/personal-skill-rule` (Linux). Self-contained installers: `setup-windows.ps1` / `setup-linux.sh`. Sync: `~/.gemini/GEMINI.md` <-> `rules/GEMINI_GLOBAL_RULES.md` (keep repo clean of machine-local blocks); `~/.gemini/config/plugins/personal-skill-rule/` <-> `skills/`, `rules/`, `assets/`, `plugin.json`; offline MCP bundles under `mcp-servers/` (e.g., `mcp-servers/rea/rea-agents-7.2.0.tgz` -> `~/.gemini/config/mcp_config.json`). |
   | **CachyOS Dotfiles & Wallpapers** | `https://github.com/Phamtin147/back-up-dotfile-personal-cachyos` | Linux dotfiles, configs, and `wallpapers/` collection. |
   | **CachyOS Hyprland Dotfiles** | `https://github.com/Phamtin147/back-up-dotfile-personal-cachyos-hyperland` | Hyprland-specific Linux config backup. |
   | **Game Saves Backup** | `https://github.com/Phamtin147/backup-game-save` | Cross-OS game save backups. |
@@ -67,5 +67,5 @@
   | **Personal Utilities & Scripts** | `https://github.com/Phamtin147/tool` | Personal helper tools and scripts (`personal-rainmeter-skin` for Rainmeter). |
   | **FPT PRM Practical Exam** | `https://github.com/Phamtin147/PE-PRM-393` | Flutter + Firebase exam repository. |
 - **Sync Discipline (Windows & Linux)**:
-  - **Push / Update**: Update both the active `~/.gemini/` files and the local clone `personal-skill-rule`, verify standalone full files (no symlinks), commit, and push to `origin main`.
-  - **Pull / Bootstrap**: Pull `origin main` (or `git clone` if missing) and sync `rules/GEMINI_GLOBAL_RULES.md` -> `~/.gemini/GEMINI.md` plus `skills/`, `rules/`, `assets/` -> `~/.gemini/config/plugins/personal-skill-rule/`.
+  - **Push / Update**: Update both the active `~/.gemini/` files and the local clone `personal-skill-rule` (including any bundled MCP tarball under `mcp-servers/` and `setup-windows.ps1`/`setup-linux.sh` when adding a new tool/MCP), verify 0 symlinks, commit, and push to `origin main`.
+  - **Pull / Bootstrap on a New Machine**: Clone/pull `https://github.com/Phamtin147/personal-skill-rule` and run `.\setup-windows.ps1` (Windows) or `./setup-linux.sh` (Linux) — installs all rules, 85+ standalone skills, `plugin.json`, and bundled offline MCP servers (REA) in one step with zero external link lookups.

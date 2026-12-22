@@ -49,12 +49,12 @@
   - Bọc tất cả nhãn node có ký tự đặc biệt trong nháy kép `id["Label (Chi tiết)"]`.
   - Không nhúng HTML tags thô vào nhãn node.
 
-## 6. Tiêu chuẩn Sao lưu & Đẩy lên Repo (100% Full Độc lập)
-- Khi thực hiện push hoặc backup lên Git (như `personal-skill-rule`, `dotfiles`):
-  - **100% bắt buộc sao lưu BẢN FULL trọn vẹn**: Giải quyết toàn bộ symlink thành file/thư mục thật (`copy dereference`).
-  - Tuyệt đối không lưu dạng symlink rỗng hay trỏ link ra ngoài phòng trường hợp sau này tác giả xóa repo hoặc mất mạng thì vẫn có đủ 100% file để tải về và chạy độc lập.
+## 6. Tiêu chuẩn Sao lưu & Đẩy lên Repo (100% Full Độc lập — Không phụ thuộc link ngoài)
+- Khi thực hiện push, thêm skill/MCP hoặc backup lên Git (như `personal-skill-rule`, `dotfiles`):
+  - **100% bắt buộc sao lưu BẢN FULL trọn vẹn**: Giải quyết toàn bộ symlink thành file/thư mục thật (`copy dereference`), đồng thời đóng gói trọn bộ gói cài đặt offline cho mọi MCP server / tool đi kèm vào `mcp-servers/<tên>/` (như `mcp-servers/rea/rea-agents-7.2.0.tgz`) và cập nhật script cài 1 lệnh (`setup-windows.ps1`, `setup-linux.sh`).
+  - Tuyệt đối không lưu dạng symlink rỗng hay để phụ thuộc vào link GitHub/npm ngoài buộc người dùng phải nhớ lại — chỉ cần clone đúng `personal-skill-rule` là đủ cài xong 100% trên mọi máy Windows/Linux mới.
 - **Danh mục Repo cá nhân mặc định (`https://github.com/Phamtin147`)**: Khi người dùng nhắc tới update/thêm/kéo/backup mà không gửi lại link, tự động nhận diện đúng repo:
   - **Đồ án / KLTN (`đồ án` — EdgeFin)**: `https://github.com/Phamtin147/EdgeFin` (Tag mặc định: `đồ án`, `KLTN`, `EdgeFin`, `Capstone`; Local: `~/.gemini/antigravity/scratch/EdgeFin`).
-  - **Skills & Rules chính**: `https://github.com/Phamtin147/personal-skill-rule` (Win: `C:\Users\Amtia\personal-skill-rule`, Linux: `~/personal-skill-rule`; đồng bộ `~/.gemini/GEMINI.md` <-> `rules/GEMINI_GLOBAL_RULES.md` và `~/.gemini/config/plugins/personal-skill-rule/` <-> `skills/`, `rules/`, `assets/`).
+  - **Skills, Rules & Bundled MCP Hub**: `https://github.com/Phamtin147/personal-skill-rule` (Win: `C:\Users\Amtia\personal-skill-rule`, Linux: `~/personal-skill-rule`; cài 1 lệnh qua `setup-windows.ps1` / `setup-linux.sh`; đồng bộ `~/.gemini/GEMINI.md` <-> `rules/GEMINI_GLOBAL_RULES.md`, `~/.gemini/config/plugins/personal-skill-rule/` <-> `skills/`, `rules/`, `assets/`, `plugin.json`, và gói MCP offline trong `mcp-servers/`).
   - **Dotfiles & Wallpapers (CachyOS)**: `https://github.com/Phamtin147/back-up-dotfile-personal-cachyos` (bản Hyprland: `back-up-dotfile-personal-cachyos-hyperland`).
   - **Game Saves**: `https://github.com/Phamtin147/backup-game-save` | **VietSub**: `https://github.com/Phamtin147/sub-film-vietnamese` | **Tools**: `https://github.com/Phamtin147/tool` | **PRM Exam**: `https://github.com/Phamtin147/PE-PRM-393`.

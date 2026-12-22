@@ -1,7 +1,7 @@
 # <img src="assets/icons/layers.svg" width="28" height="28" alt="layers" /> PERSONAL SKILL, RULE & AGENTIC WORKSPACE HUB
 > **Tác giả**: [Amtia(NOFACE)](https://github.com/Phamtin147)  
 > **Repository**: [https://github.com/Phamtin147/personal-skill-rule](https://github.com/Phamtin147/personal-skill-rule)  
-> **Định nghĩa**: Hệ sinh thái toàn diện lưu trữ **81 Agent Skills độc lập (100% Standalone Full-Files)**, **Hệ thống Rule & Chuẩn mực Tự hành (Global Autonomous Rules)**, **Đồ thị tri thức Codebase (Graphify Knowledge Graph)**, và **Studio Phụ đề Anime Tự động hóa**.
+> **Định nghĩa**: Hệ sinh thái toàn diện lưu trữ **85 Agent Skills độc lập (100% Standalone Full-Files)**, **Hệ thống Rule & Chuẩn mực Tự hành (Global Autonomous Rules)**, **Offline MCP Server Bundles (REA 288 tools)**, **Script cài 1 lệnh cross-OS (Windows & Linux)**, **Đồ thị tri thức Codebase (Graphify)** và **Studio Phụ đề Anime Tự động hóa**.
 
 ---
 
@@ -11,9 +11,16 @@ Kho lưu trữ này được xây dựng theo chuẩn **100% Full Standalone Bac
 
 ```text
 personal-skill-rule/
+├── setup-windows.ps1           # Cài đặt 1 lệnh tự hành trên Windows (Rules + 85 Skills + Offline REA MCP)
+├── setup-linux.sh              # Cài đặt 1 lệnh tự hành trên Linux / CachyOS (Rules + 85 Skills + Offline REA MCP)
+├── plugin.json                 # Manifest chuẩn của plugin personal-skill-rule
+├── mcp-servers/                # KHO BUNDLE OFFLINE MCP SERVERS (KHÔNG PHỤ THUỘC LINK NGOÀI)
+│   └── rea/                    # Gói trọn bộ rea-agents-7.2.0.tgz (288 tools, 141 deps Win/Linux/macOS)
 ├── assets/                     # Bộ tài nguyên giao diện, icon Radix Icons chính thức
 │   └── icons/                  # 20+ Vector Radix Icons chuẩn SVG sắc nét
-├── skills/                     # KHO 81 SKILL TINH TUYỂN (BẢN FULL ĐỘC LẬP)
+├── skills/                     # KHO 85 SKILL TINH TUYỂN (BẢN FULL ĐỘC LẬP)
+│   ├── reverse-engineer-anything/ # Dịch ngược Binary, APK, Electron, Firmware qua REA (kèm alias /rea)
+│   ├── rea/                    # Lệnh tắt /rea gọi nhanh reverse-engineer-anything
 │   ├── agent-reach/            # Cào và tìm kiếm thông tin 14+ nền tảng (X, Reddit, Bilibili, YouTube, GitHub...)
 │   ├── search-specialist/      # Nghiên cứu web nâng cao, đối soát chéo và xác thực thông tin
 │   ├── ui-ux-pro-max/          # Trí tuệ thiết kế giao diện UI/UX Web, Mobile, Desktop
@@ -31,7 +38,7 @@ personal-skill-rule/
 │   ├── kubernetes-architect/   # Kiến trúc K8s, GitOps, Helm và Service Mesh
 │   ├── anime-sub-specialist/   # Chuyên gia dịch thuật phụ đề Anime chuẩn văn phong Fansub Việt
 │   ├── prm-flutter-firebase/   # Quy chuẩn hoàn thiện bài thi thực hành PRM Flutter + Firebase
-│   └── ... (đầy đủ 81 skills chuyên sâu mọi lĩnh vực)
+│   └── ... (đầy đủ 85 skills chuyên sâu mọi lĩnh vực)
 ├── rules/                      # BỘ QUY TẮC TOÀN CỤC (GLOBAL AUTONOMOUS RULES)
 │   ├── GEMINI_GLOBAL_RULES.md  # Quy tắc tối cao: Zero Option Modals, Full Automation, Auto-Graphify
 │   ├── code_ui_craft_standard.md # Chuẩn mực đọc code qua Graphify, UI/UX Craft và Soi ảnh chụp
@@ -66,8 +73,28 @@ Toàn bộ các phiên làm việc của AI Agent kết nối với kho lưu tr�
    - **Quy chuẩn Icon Chuyên nghiệp**: Bắt buộc chỉ sử dụng các bộ icon chuẩn như **Radix Icons**, **Lucide Icons**, **Phosphor Icons**, **Tabler Icons**, hoặc **Heroicons**. Tuyệt đối không dùng icon SVG tự chế méo mó (AI slop) hay emoji giao diện.
 4. **Kiểm thử & Soi ảnh trực quan (Visual Inspection Loop)**:
    - Sau khi hoàn thành code giao diện, bắt buộc phải chụp ảnh màn hình (screenshot render thực tế qua browser/công cụ kiểm thử) để tự kiểm tra độ tương phản, khoảng cách, font chữ và responsive trước khi kết thúc task.
-5. **Sao lưu Toàn vẹn (100% Full Standalone Backup)**:
-   - Khi push hoặc backup lên Git, bắt buộc dereference toàn bộ symlink thành file và thư mục thật. Không đẩy liên kết rỗng phòng trường hợp nguồn ngoài bị xóa.
+5. **Sao lưu Toàn vẹn (100% Full Standalone Backup — Không phụ thuộc link ngoài)**:
+   - Khi push hoặc backup lên Git, bắt buộc dereference toàn bộ symlink thành file thật và đóng gói luôn các MCP server / runtime phụ thuộc vào `mcp-servers/` (như `rea-agents-7.2.0.tgz`). Chỉ cần clone đúng repo này và chạy `setup-windows.ps1` hoặc `setup-linux.sh` là cài xong 100% trên máy mới mà không cần nhớ bất kỳ link ngoài nào.
+
+---
+
+## <img src="assets/icons/rocket.svg" width="20" height="20" alt="bootstrap" /> CÀI ĐẶT 1 LỆNH TRÊN MÁY MỚI (ZERO EXTERNAL LINKS)
+
+```powershell
+# Windows (PowerShell)
+git clone https://github.com/Phamtin147/personal-skill-rule.git "$env:USERPROFILE\personal-skill-rule"
+cd "$env:USERPROFILE\personal-skill-rule"
+powershell -ExecutionPolicy Bypass -File .\setup-windows.ps1
+```
+
+```bash
+# Linux (CachyOS / Arch / Debian / Fedora)
+git clone https://github.com/Phamtin147/personal-skill-rule.git ~/personal-skill-rule
+cd ~/personal-skill-rule
+chmod +x ./setup-linux.sh && ./setup-linux.sh
+```
+
+Script tự động đồng bộ `GEMINI.md`, toàn bộ 85 skills + 8 rules + `plugin.json`, cài Node.js nếu thiếu, cài `rea-agents` trực tiếp từ gói offline `mcp-servers/rea/rea-agents-7.2.0.tgz`, đăng ký `mcpServers.rea` vào Antigravity và chạy kiểm chứng `rea mcp doctor`.
 
 ---
 

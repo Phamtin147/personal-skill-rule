@@ -1,0 +1,18 @@
+{
+  "name": "personal-skill-rule",
+  "displayName": "Personal Skill & Rule Hub",
+  "version": "1.1.0",
+  "description": "Personal collection of 85 standalone agent skills (including reverse-engineer-anything / rea), 8 global/domain rules, and bundled offline MCP servers (REA) with cross-OS bootstrap scripts.",
+  "logo": "assets/icons/layers.svg",
+  "author": {
+    "name": "Amtia(NOFACE)",
+    "url": "https://github.com/Phamtin147"
+  },
+  "repository": "https://github.com/Phamtin147/personal-skill-rule",
+  "suggestedPrompts": [
+    "Build or update the Graphify knowledge graph for this workspace",
+    "Design a polished frontend interface following ui-ux-pro-max and tasteskill v2",
+    "Generate a 16:9 editorial HTML presentation slide deck with /slides",
+    "Reverse engineer a binary, APK, or app behavior with /rea"
+  ]
+}
