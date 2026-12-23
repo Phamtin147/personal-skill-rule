@@ -44,6 +44,7 @@ personal-skill-rule/
 │   ├── code_ui_craft_standard.md # Chuẩn mực đọc code qua Graphify, UI/UX Craft và Soi ảnh chụp
 │   ├── fpt_capstone_team_profile.md # Hồ sơ cá nhân (Phạm Trung Tín), nhóm KLTN 3 thành viên & đề tài EdgeFin
 │   ├── ANIME_SUB_RULES.md      # Quy tắc dịch thuật, ma trận xưng hô chéo anime và ghi công
+│   ├── video_editing_automation.md # Quy trình tự động edit video, VFX & render MP4 từ footage gốc (FFmpeg/Remotion/AE/Blender)
 │   └── creative_ui_scrollytelling.md # Chuẩn mực web cuộn scrollytelling Awwwards (GSAP + WebGL)
 ├── graphify-out/               # ĐỒ THỊ TRI THỨC CODEBASE TOÀN DIỆN
 │   ├── graph.json              # 6.820 nodes, 9.795 edges, 434 cụm kiến trúc AST

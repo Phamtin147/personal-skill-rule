@@ -1,8 +1,8 @@
 {
   "name": "personal-skill-rule",
   "displayName": "Personal Skill & Rule Hub",
-  "version": "1.1.0",
-  "description": "Personal collection of 85 standalone agent skills (including reverse-engineer-anything / rea), 8 global/domain rules, and bundled offline MCP servers (REA) with cross-OS bootstrap scripts.",
+  "version": "1.1.1",
+  "description": "Personal collection of 85 standalone agent skills (including reverse-engineer-anything / rea), 9 global/domain rules (including prompt-driven video editing automation), and bundled offline MCP servers (REA) with cross-OS bootstrap scripts.",
   "logo": "assets/icons/layers.svg",
   "author": {
     "name": "Amtia(NOFACE)",
