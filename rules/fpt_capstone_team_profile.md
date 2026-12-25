@@ -30,7 +30,7 @@ description: "Authoritative student profile, 3-member FPT University Capstone Pr
 | :-: | :--- | :--- | :--- | :--- | :--- |
 | 1 | **Phạm Trung Tín** | `QE190087` | `0395469889` | `huhume147@gmail.com` | Trưởng nhóm (Team Leader) — Chủ máy |
 | 2 | **Phạm Huỳnh Sum** | `QE190117` | `0337246416` | `sumhoathanh@gmail.com` | Thành viên (Member) |
-| 3 | **Lê Kiên Cường** | `HE191111` | *(bổ sung sau)* | `cuongttgl1975@gmail.com` | Thành viên (Member) |
+| 3 | **Lê Kiên Cường** | `HE191111` | `0899291352` | `cuongttgl1975@gmail.com` | Thành viên (Member) |
 
 - **Lưu ý dữ liệu cố định**:
   - Giữ chính xác nguyên bản MSSV `HE191111` của Lê Kiên Cường (không tự ý đổi thành `QE`).
@@ -59,6 +59,7 @@ description: "Authoritative student profile, 3-member FPT University Capstone Pr
 ## 4. Quy tắc Tự động Điền & Đồng bộ
 - **Đồ án nhóm / KLTN**: Tự động điền đầy đủ bảng 02 GVHD (Lê Văn Khang, Nguyễn Đăng Khoa), bảng 03 thành viên (Phạm Trung Tín làm Trưởng nhóm), tên trường, cơ sở Quy Nhơn, học kỳ `Spring 2027` và thông tin đề tài `EdgeFin` vào trang bìa, header/footer tài liệu, SRS/SDD/WBS, slide thuyết trình, kịch bản video demo, README và email mà không cần hỏi lại người dùng.
 - **Bài tập / dự án cá nhân**: Tự động điền thông tin cá nhân của **Phạm Trung Tín (`QE190087`)**.
+
 
 
 
