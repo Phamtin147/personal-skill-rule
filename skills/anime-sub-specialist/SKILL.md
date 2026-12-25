@@ -125,6 +125,15 @@ metadata:
 > 4. Lưu file với `UTF-8 with BOM` (`\uFEFF`) để mọi video player (MPC-HC, VLC) luôn nhận diện đúng mã UTF-8.
 
 > [!IMPORTANT]
+> **QUY TẮC BẮT BUỘC KHI DỊCH VIDEO CÓ HARDSUB (HARDSUB ELEVATION RULE — ZERO BLACK MASK BARS)**:
+> 1. **TUYỆT ĐỐI CẤM BÔI ĐEN CHE HARDSUB**: Không bao giờ vẽ dải/hộp nền đen lớn (`\p1` mask bar, `BorderStyle: 3` nền đục kéo dài) để che phủ phụ đề hardsub gốc (Trung/Anh/Nhật) ở đáy màn hình vì che khuất khung hình phim và gây mất thẩm mỹ.
+> 2. **BẮT BUỘC DỜI PHỤ ĐỀ TIẾNG VIỆT LÊN PHÍA TRÊN HARDSUB**:
+>    - Khảo sát tọa độ thực tế của dải hardsub gốc trên khung hình video (ví dụ trên chuẩn `1920x1080`, hardsub thường nằm tại `y ≈ 975–1060`).
+>    - Đặt phụ đề Việt ngữ nổi gọn **ngay phía trên dải hardsub gốc** bằng cách tăng `MarginV` trong Style `Default` (ví dụ `Alignment: 2`, `MarginV: 120–135` trên `1920x1080` để đáy chữ Việt nằm tại `y ≈ 945–960`, chừa khoảng hở thoáng `15–30px` so với chữ hardsub gốc) sao cho tuyệt đối không chạm hay chồng chữ.
+>    - Giữ nền trong suốt (`BorderStyle: 1`), dùng `Segoe UI` đậm với viền đen sắc nét (`Outline: 3.5–4`, `Shadow: 1.5`) để nổi bật trực tiếp trên nền phim mà không che hình.
+>    - Bắt buộc chạy Visual QA kiểm tra tại các cảnh có hardsub 1 dòng và 2 dòng để xác nhận không chồng lấp và không che mặt nhân vật.
+
+> [!IMPORTANT]
 > **QUY TẮC BẢO VỆ DUNG LƯỢNG Ổ CỨNG (ZERO DISK BLOAT)**:
 > Tuyệt đối **KHÔNG TỰ Ý TẠO FILE VIDEO BẢN SAO (`_vi.mkv`)** khi người dùng không yêu cầu. Phim/anime dung lượng từ 1.5GB đến hàng chục GB, nếu nhân đôi dung lượng sẽ nhanh chóng làm đầy ổ cứng và làm hỏng trạng thái seeding của các phần mềm torrent (như qBittorrent).
 

@@ -1,3 +1,8 @@
+﻿---
+trigger: model_decision
+description: "Apply whenever translating, timing, editing, remuxing, or QA-checking Anime or movie Vietnamese subtitles (.ass, .srt, VietSub, fansub): pronoun rules, localization, Amtia(NOFACE) credits, anti-tofu Segoe UI font, UTF-8 BOM/NFC, and full batch automation."
+---
+
 # BỘ QUY TẮC DỊCH THUẬT ANIME TIẾNG VIỆT (ANIME SUB RULES)
 
 Tài liệu này định nghĩa các nguyên tắc vàng để bản dịch phụ đề anime đạt chất lượng fansub chuyên nghiệp, tự nhiên và giàu cảm xúc.
@@ -124,6 +129,20 @@ Khi gặp các dòng Credit ở cuối tập phim (các dòng có style `credits
    * Dịch trọn vẹn mọi lớp chữ Ả Rập (thoại chính, dẫn chuyện, OP/ED, tiêu đề tập, Credits đổi sang **Amtia(NOFACE)** và mọi chiêu thức `SPELL`); xác minh sau dịch còn **0 ký tự Ả Rập (`[\u0600-\u06FF]`)**.
    * Với các chiêu thức tách nhiều từ cùng thời điểm (Ả Rập bố trí phải-sang-trái), bắt buộc sắp xếp lại thứ tự và căn lại tọa độ X (`\pos`/`\move`) sang chiều đọc trái-sang-phải của tiếng Việt để không bị ngược hay chồng chữ.
    * Xóa sạch ký tự điều khiển BiDi (`\u200e`, `\u200f`, `\u202a`–`\u202e`, `\u2066`–`\u2069`), đổi `Encoding: 178` -> `Encoding: 1`, thay toàn bộ font Ả Rập (cả ở Style lẫn thẻ inline `\fn...`) sang **`Segoe UI`**, cân lại kích cỡ chữ hợp lý cho 1080p và lọc bỏ dòng vector/karaoke rời khi xuất file `.vie.srt`.
+
+---
+
+## 8. QUY TẮC XỬ LÝ VIDEO CÓ HARDSUB (CẤM BÔI ĐEN — DỜI SUB VIỆT LÊN TRÊN)
+
+1. **TUYỆT ĐỐI CẤM VẼ MẢNG ĐEN CHE HARDSUB (ZERO BLACK MASK BARS)**:
+   * Không được dùng thanh/hộp màu đen (`\p1` mask bar hoặc `BorderStyle: 3` nền đục khổ lớn) để bôi đen che hardsub gốc (Trung/Anh/Nhật) vì làm mất phần lớn hình ảnh phía dưới và gây khó chịu khi xem.
+2. **DỜI PHỤ ĐỀ VIỆT LÊN NGAY PHÍA TRÊN HARDSUB**:
+   * Đo vùng hiển thị thực tế của hardsub gốc trên video (`1920x1080` thường nằm khoảng `y ≈ 975–1060`).
+   * Nâng phụ đề tiếng Việt lên phía trên bằng `MarginV` phù hợp (ví dụ `Alignment: 2`, `MarginV: 120–135` trên `1920x1080` cho đáy chữ Việt tại `y ≈ 945–960`), đảm bảo có khoảng trống rõ ràng (`15–30px`) phía trên dòng hardsub gốc để tuyệt đối không chồng chữ.
+   * Giữ kiểu hiển thị trong suốt chuẩn Fansub (`BorderStyle: 1`, `Segoe UI` đậm, `Outline: 3.5–4`, `Shadow: 1.5`) — không vẽ hộp đen che khung hình.
+   * Luôn kiểm định bằng ảnh chụp Visual QA tại cảnh có hardsub dài/ngắn để chắc chắn bố cục sạch đẹp, không chạm hardsub và không đè lên mặt nhân vật.
+
+
 
 
 
