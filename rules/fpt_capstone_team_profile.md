@@ -1,6 +1,6 @@
----
+﻿---
 trigger: always_on
-description: "Authoritative student profile, 3-member FPT University Capstone Project (KLTN) team roster (Pham Trung Tin, Pham Huynh Sum, Le Kien Cuong), and EdgeFin project metadata for auto-filling docs, reports, slides, videos, code headers, forms, and emails."
+description: "Authoritative student profile, 3-member FPT University Capstone Project (KLTN) team roster (Pham Trung Tin, Pham Huynh Sum, Le Kien Cuong), 2 supervisors (Le Khang, Nguyen Khoa), and EdgeFin project metadata for auto-filling docs, reports, slides, videos, code headers, forms, and emails."
 ---
 
 # Rule: FPT University Student & Capstone Team Profile (EdgeFin)
@@ -17,36 +17,45 @@ description: "Authoritative student profile, 3-member FPT University Capstone Pr
 - **Trường**: Trường Đại học FPT — Cơ sở Quy Nhơn (`FPT University - Quy Nhon Campus`)
 - **Ngành / Chuyên ngành**: Công nghệ Thông tin (`Information Technology`) — Kỹ thuật Phần mềm (`Software Engineering` / `SE`)
 
-## 2. Danh sách Nhóm Đồ án / KLTN (03 Thành viên)
-| STT | Họ và tên | MSSV | Email | Vai trò |
-| :-: | :--- | :--- | :--- | :--- |
-| 1 | **Phạm Trung Tín** | `QE190087` | `huhume147@gmail.com` | Trưởng nhóm (Team Leader) — Chủ máy |
-| 2 | **Phạm Huỳnh Sum** | `QE190117` | `sumhoathanh@gmail.com` | Thành viên (Member) |
-| 3 | **Lê Kiên Cường** | `HE191111` | `cuongttgl1975@gmail.com` | Thành viên (Member) |
+## 2. Danh sách Giảng viên Hướng dẫn (02 Supervisors) & Nhóm Đồ án (03 Thành viên)
+
+### Giảng viên Hướng dẫn (Supervisors — SEP490)
+| STT | Họ và tên | Số điện thoại | Email | Học vị |
+| :-: | :--- | :--- | :--- | :-: |
+| Supervisor 1 | **Lê Khang** | `0342611386` | `khanglv4@fpt.edu.vn` | `Mr.` |
+| Supervisor 2 | **Nguyễn Khoa** | `0984290981` | `khoand96@fe.edu.vn` | `Mr.` |
+
+### Thành viên Nhóm KLTN (03 Thành viên — Chuyên ngành SE)
+| STT | Họ và tên | MSSV | Số điện thoại | Email | Vai trò |
+| :-: | :--- | :--- | :--- | :--- | :--- |
+| 1 | **Phạm Trung Tín** | `QE190087` | `0395469889` | `huhume147@gmail.com` | Trưởng nhóm (Team Leader) — Chủ máy |
+| 2 | **Phạm Huỳnh Sum** | `QE190117` | *(bổ sung sau)* | `sumhoathanh@gmail.com` | Thành viên (Member) |
+| 3 | **Lê Kiên Cường** | `HE191111` | *(bổ sung sau)* | `cuongttgl1975@gmail.com` | Thành viên (Member) |
 
 - **Lưu ý dữ liệu cố định**:
   - Giữ chính xác nguyên bản MSSV `HE191111` của Lê Kiên Cường (không tự ý đổi thành `QE`).
   - Không tự ý bịa thêm thành viên thứ 4 hoặc thay đổi cơ sở học (luôn là **Đại học FPT Cơ sở Quy Nhơn**).
 
 ## 3. Thông tin Đề tài Khóa luận Tốt nghiệp (Capstone Project — KLTN)
-- **Repository chính (Tag: `đồ án`)**: `https://github.com/Phamtin147/EdgeFin` (Branch: `main`, Local: `~/.gemini/antigravity/scratch/EdgeFin` trên Windows / `~/EdgeFin` trên Linux)
-- **Học kỳ**: `Spring 2027`
+- **Repository chính (Tag: `đồ án`)**: `https://github.com/Phamtin147/EdgeFin` (Branch: `main`, Local: `D:\Dev\EdgeFin` kèm junction `~/.gemini/antigravity/scratch/EdgeFin` trên Windows / `~/EdgeFin` trên Linux)
+- **Học kỳ**: `Spring 2027` (mã môn `SEP490`, chuyên ngành `SE / <ES>`)
 - **Quy mô nhóm**: `03 thành viên` (Chuyên ngành SE — xác nhận Phương án 1 với FUQN: giữ 03 thành viên và triển khai 04 hạng mục AI cốt lõi on-device)
 - **Tên viết tắt (Abbreviation)**: `EdgeFin`
 - **Tên tiếng Anh (English Title)**: `EdgeFin: Privacy-First Personal Expense Management via On-Device AI and Event-Driven Notification Parsing`
-- **Tên tiếng Việt (Vietnamese Title)**: `EdgeFin: Hệ thống Quản lý Chi tiêu Cá nhân Bảo mật ứng dụng AI On-Device và Phân tích Thông báo Tự động`
+- **Tên tiếng Việt (Vietnamese Title)**: `EdgeFin: Hệ thống quản lý chi tiêu cá nhân ưu tiên quyền riêng tư, ứng dụng AI trên thiết bị để phân tích thông báo theo sự kiện`
 - **Project Tags**: `Personal Finance`, `Expense Management`, `On-Device AI`, `Edge AI`, `Vector Database`, `Mobile Application`, `NLP`, `Event-Driven`, `FinTech`, `Privacy-First`
+- **Phạm vi sản phẩm chốt**: **100% Quản lý chi tiêu cá nhân đa tài khoản trên Android** (nhiều ngân hàng, ví điện tử, tiền mặt; tự nhận diện chuyển khoản nội bộ giữa các tài khoản của chính mình; **không** làm ví nhóm/quỹ chung nhiều người dùng để giữ tuyệt đối trọng tâm *Personal* và *Privacy-First*).
 - **Trụ cột kỹ thuật & 04 Mô-đun AI cốt lõi**:
-  1. **Zero-API Event-Driven Notification Interception**: Bắt sự kiện thông báo ngân hàng, ví điện tử và SMS ở tầng OS qua Native Android `NotificationListenerService` (Kotlin) không polling 24/24, tích hợp hàng đợi cục bộ `WorkManager`, đối soát timestamp và chống trùng lặp SHA-256 cho máy bị delay thông báo.
-  2. **AI Module 1 — Two-Stage On-Device Vietnamese Financial IE & Categorization**: Bộ dữ liệu ẩn danh `EdgeFin-VN-FinNotif` (10.000+ mẫu từ 12+ ngân hàng/ví điện tử VN + tập unseen-bank holdout); Tầng 1 Gatekeeper Classifier (`INT8 ONNX`, `< 15 ms`) lọc OTP/quảng cáo; Tầng 2 fine-tuned SLM (`LoRA/QLoRA`, `GGUF Q4_K_M`) kèm tầng dự phòng Distilled Encoder (`INT8`) cho máy RAM thấp, trích xuất JSON chuẩn hóa + Active Learning cục bộ qua bộ nhớ vector.
-  3. **AI Module 2 — Embedded Local Vector Database & Hybrid Offline Financial RAG**: Embedding đa ngữ lượng tử hóa lưu trong `SQLite-vec` / `ObjectBox` HNSW nằm trong `SQLCipher` (`AES-256`), kết hợp truy vấn SQL xác định (tránh ảo giác số học) + tìm kiếm ngữ nghĩa Vector + tổng hợp trả lời tiếng Việt hoàn toàn offline (chạy được cả ở Airplane Mode).
-  4. **AI Module 3 — Real-Time Spending Anomaly Detection & Cash-Flow Forecasting**: Phát hiện bất thường cục bộ (Isolation Forest + Modified Z-Score theo danh mục/thương hiệu) và dự báo dòng tiền / tốc độ tiêu ngân sách cuối tháng (LightGBM / Seasonal Exponential Smoothing ONNX).
-  5. **AI Module 4 & Hệ sinh thái mở rộng**: Quét hóa đơn bán lẻ (On-Device Receipt OCR + structured extraction) và nhập liệu bằng giọng nói tiếng Việt cho tiền mặt; quản lý đa ví, ngân sách, mục tiêu tiết kiệm; đồng bộ cloud mã hóa đầu cuối zero-knowledge (`AES-256-GCM`), ví nhóm/chia tiền, và Web Admin Portal đóng vai trò Model Registry quản lý cập nhật OTA (`SHA-256`) theo cấu hình thiết bị.
+  1. **Zero-API Event-Driven Notification Interception**: Bắt sự kiện thông báo ngân hàng, ví điện tử và SMS ở tầng OS qua Native Android `NotificationListenerService` (Kotlin) không polling 24/24, tích hợp hàng đợi cục bộ `WorkManager`, đối soát timestamp và chống trùng lặp SHA-256 (120s) cho máy bị delay thông báo.
+  2. **AI Module 1 — Two-Stage On-Device Vietnamese Financial IE & Categorization**: Bộ dữ liệu ẩn danh `EdgeFin-VN-FinNotif` (10.000+ mẫu từ 12+ ngân hàng/ví điện tử VN + tập unseen-bank holdout); Tầng 1 Gatekeeper Classifier (`INT8 ONNX`, `< 15 ms`) lọc OTP/quảng cáo; Tầng 2 fine-tuned SLM (`LoRA/QLoRA`, `Qwen2.5-0.5B` / `Qwen3-0.6B`, `GGUF Q4_K_M` + GBNF JSON) kèm tầng dự phòng Distilled Encoder (`PhoBERT`/`XLM-R` `INT8`) cho máy RAM thấp (`< 6 GB`), trích xuất JSON chuẩn hóa + Active Learning cục bộ qua bộ nhớ vector.
+  3. **AI Module 2 — Embedded Local Vector Database & Hybrid Offline Financial RAG**: Kiến trúc tách lớp Zero-PII — `SQLCipher` (`AES-256` + Android Keystore) lưu 100% dữ liệu giao dịch nhạy cảm; `ObjectBox` HNSW chỉ lưu `{tx_uuid, embedding[384]}` (từ `multilingual-e5-small INT8 ONNX`, 0 bytes PII). Kết hợp truy vấn SQL xác định (tránh ảo giác số học) + tìm kiếm ngữ nghĩa Vector + tổng hợp trả lời tiếng Việt hoàn toàn offline (chạy được cả ở Airplane Mode).
+  4. **AI Module 3 — Real-Time Spending Anomaly Detection & Cash-Flow Forecasting**: Phát hiện bất thường cục bộ (Isolation Forest ONNX + rolling 60-day Modified Z-Score + phát hiện trừ tiền trùng 10 phút) và dự báo dòng tiền / tốc độ tiêu ngân sách cuối tháng (Holt-Winters + LightGBM ONNX).
+  5. **AI Module 4 & Hạ tầng hỗ trợ (FastAPI + PostgreSQL 17 + React/TS)**: Quét hóa đơn bán lẻ (On-Device Receipt OCR bằng `Google ML Kit` / `PaddleOCR-lite`) và nhập liệu bằng giọng nói tiếng Việt offline (`sherpa_onnx` `zipformer-vi`) cho tiền mặt; dùng offline mặc định không cần đăng nhập; tùy chọn đồng bộ đa thiết bị mã hóa đầu cuối Zero-Knowledge qua tài khoản (`Email + Password` + tùy chọn `PIN 6 số` dùng `Argon2id` dual-branch key derivation + `AES-256-GCM`, server chỉ lưu ciphertext); và Web Admin MLOps Portal quản lý cập nhật OTA model AI (`SHA-256`, theo Tier A/B) cùng danh mục whitelist/schema ngân hàng fallback.
 - **Phân công phụ trách chuẩn (03 thành viên)**:
-  - **Phạm Trung Tín (`QE190087`)**: AI/ML Pipeline (Dataset, Fine-tuning/Quantization, Vector DB & Offline Hybrid RAG, Anomaly & Forecasting) và Kiến trúc hệ thống.
-  - **Phạm Huỳnh Sum (`QE190117`)**: Flutter Mobile App UI/UX, Native Android Event-Driven Listener & Queue, Receipt OCR & Voice Input, `SQLCipher`.
-  - **Lê Kiên Cường (`HE191111`)**: Backend E2E Encrypted Sync, Ví nhóm/chia tiền, Web Admin Model Registry (MLOps OTA), CI/CD & kiểm thử bảo mật/QA.
+  - **Phạm Trung Tín (`QE190087` — 34%)**: AI/ML Pipeline (Dataset `EdgeFin-VN-FinNotif`, Fine-tuning/Quantization, Vector DB & Offline Hybrid RAG, Anomaly & Forecasting) và Kiến trúc hệ thống.
+  - **Phạm Huỳnh Sum (`QE190117` — 33%)**: Flutter Mobile App UI/UX (*Celestial Vault*), Native Android Kotlin (`NotificationListenerService`, `WorkManager`, dedup), Receipt OCR & Voice Input (`sherpa_onnx`), `SQLCipher`.
+  - **Lê Kiên Cường (`HE191111` — 33%)**: Backend `FastAPI + PostgreSQL 17` (Auth, Zero-Knowledge Account E2E Sync, Dynamic Bank Whitelist/Schema Registry), Web Admin MLOps Portal (OTA Model Registry & Benchmark Dashboard), CI/CD & kiểm thử bảo mật MitM/QA.
 
 ## 4. Quy tắc Tự động Điền & Đồng bộ
-- **Đồ án nhóm / KLTN**: Tự động điền đầy đủ bảng 03 thành viên (Phạm Trung Tín làm Trưởng nhóm), tên trường, cơ sở Quy Nhơn, học kỳ `Spring 2027` và thông tin đề tài `EdgeFin` vào trang bìa, header/footer tài liệu, SRS/SDD/WBS, slide thuyết trình, kịch bản video demo, README và email mà không cần hỏi lại người dùng.
+- **Đồ án nhóm / KLTN**: Tự động điền đầy đủ bảng 02 GVHD (Lê Khang, Nguyễn Khoa), bảng 03 thành viên (Phạm Trung Tín làm Trưởng nhóm), tên trường, cơ sở Quy Nhơn, học kỳ `Spring 2027` và thông tin đề tài `EdgeFin` vào trang bìa, header/footer tài liệu, SRS/SDD/WBS, slide thuyết trình, kịch bản video demo, README và email mà không cần hỏi lại người dùng.
 - **Bài tập / dự án cá nhân**: Tự động điền thông tin cá nhân của **Phạm Trung Tín (`QE190087`)**.
