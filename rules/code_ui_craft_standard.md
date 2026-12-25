@@ -14,6 +14,7 @@
     - **`ui-ux-pro-max`** & **`ui-ux-designer`**: Tư duy trải nghiệm người dùng, phân cấp thị giác (visual hierarchy), UX copy rõ ràng, micro-interactions tinh tế.
     - **`design-taste-frontend` (tasteskill v2)**: Tuyệt đối không làm ra giao diện AI chung chung, vô hồn hay "slop". Áp dụng phong cách nghệ thuật sắc sảo, bảng màu chuẩn, kiểu chữ có chủ đích.
     - **`impeccable`**: Chuẩn mực thiết kế cao cấp nhất, hoàn thiện từng chi tiết từ spacing, token, responsive cho đến edge cases.
+    - **Uberdesigner MCP (`uberdesigner`)**: Chủ động khai thác MCP `uberdesigner` (`https://uberdesigner.ai/api/mcp` qua `mcp-remote`) khi cần dựng prototype WebGL/3D, hiệu ứng khúc xạ kính lỏng (liquid-glass shader), motion morph, hoặc visual demo cao cấp. Khi dùng GLSL ES 1.00 / ANGLE / Impeller, luôn chặn cận dưới `max(base, 1e-4)` trước mọi hàm `pow()` để tránh lỗi `NaN` đen lõi card.
 
 ## 3. Quy chuẩn Icon Bắt buộc & Triệt tiêu Icon AI Slop (100% Tuyệt đối)
 - Khi chèn hoặc sử dụng icon trong UI, Frontend, Markdown, Documentation, hay Presentation:
@@ -55,6 +56,6 @@
   - Tuyệt đối không lưu dạng symlink rỗng hay để phụ thuộc vào link GitHub/npm ngoài buộc người dùng phải nhớ lại — chỉ cần clone đúng `personal-skill-rule` là đủ cài xong 100% trên mọi máy Windows/Linux mới.
 - **Danh mục Repo cá nhân mặc định (`https://github.com/Phamtin147`)**: Khi người dùng nhắc tới update/thêm/kéo/backup mà không gửi lại link, tự động nhận diện đúng repo:
   - **Đồ án / KLTN (`đồ án` — EdgeFin)**: `https://github.com/Phamtin147/EdgeFin` (Tag mặc định: `đồ án`, `KLTN`, `EdgeFin`, `Capstone`; Local: `~/.gemini/antigravity/scratch/EdgeFin`).
-  - **Skills, Rules & Bundled MCP Hub**: `https://github.com/Phamtin147/personal-skill-rule` (Win: `C:\Users\Amtia\personal-skill-rule`, Linux: `~/personal-skill-rule`; cài 1 lệnh qua `setup-windows.ps1` / `setup-linux.sh`; đồng bộ `~/.gemini/GEMINI.md` <-> `rules/GEMINI_GLOBAL_RULES.md`, `~/.gemini/config/plugins/personal-skill-rule/` <-> `skills/`, `rules/`, `assets/`, `plugin.json`, và gói MCP offline trong `mcp-servers/`).
+  - **Skills, Rules & Bundled MCP Hub**: `https://github.com/Phamtin147/personal-skill-rule` (Win: `C:\Users\Amtia\personal-skill-rule`, Linux: `~/personal-skill-rule`; cài 1 lệnh qua `setup-windows.ps1` / `setup-linux.sh`; đồng bộ `~/.gemini/GEMINI.md` <-> `rules/GEMINI_GLOBAL_RULES.md`, `~/.gemini/config/plugins/personal-skill-rule/` <-> `skills/`, `rules/`, `assets/`, `plugin.json`, và tự đăng ký MCP **REA** offline + **Uberdesigner** qua `mcp-remote`).
   - **Dotfiles & Wallpapers (CachyOS)**: `https://github.com/Phamtin147/back-up-dotfile-personal-cachyos` (bản Hyprland: `back-up-dotfile-personal-cachyos-hyperland`).
   - **Game Saves**: `https://github.com/Phamtin147/backup-game-save` | **VietSub**: `https://github.com/Phamtin147/sub-film-vietnamese` | **Tools**: `https://github.com/Phamtin147/tool` | **PRM Exam**: `https://github.com/Phamtin147/PE-PRM-393`.

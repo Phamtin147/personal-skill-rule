@@ -94,7 +94,7 @@ if (-not $LatestOnline -and $tarball) {
   if ($LASTEXITCODE -ne 0) { throw 'npm install -g rea-agents@latest failed' }
 }
 
-Write-Host '[4/4] Registering REA MCP server in Antigravity & running health check'
+Write-Host '[4/4] Registering REA & Uberdesigner MCP servers in Antigravity & running health check'
 New-Item -ItemType Directory -Path (Split-Path -Parent $mcpCfgPath) -Force | Out-Null
 if (-not (Test-Path -LiteralPath $mcpCfgPath) -or ((Get-Item -LiteralPath $mcpCfgPath).Length -eq 0)) {
   '{"mcpServers":{}}' | Set-Content -LiteralPath $mcpCfgPath -Encoding UTF8
@@ -109,4 +109,19 @@ try {
 } finally {
   Pop-Location
 }
-Write-Host '[DONE] Full self-contained setup complete. Restart Antigravity to load updated skills, rules, and REA MCP.'
+
+# Register Uberdesigner MCP via mcp-remote (OAuth browser login on first run)
+$npxCmd = if (Test-Path 'C:\Program Files\nodejs\npx.cmd') { 'C:\Program Files\nodejs\npx.cmd' } else { 'npx.cmd' }
+$mcpJson = Get-Content -LiteralPath $mcpCfgPath -Raw -Encoding UTF8 | ConvertFrom-Json
+if (-not $mcpJson.mcpServers) { $mcpJson | Add-Member -NotePropertyName mcpServers -NotePropertyValue ([PSCustomObject]@{}) }
+$uberEntry = [PSCustomObject]@{
+  command = $npxCmd
+  args    = @('-y', 'mcp-remote', 'https://uberdesigner.ai/api/mcp')
+}
+if ($mcpJson.mcpServers.PSObject.Properties.Name -contains 'uberdesigner') {
+  $mcpJson.mcpServers.uberdesigner = $uberEntry
+} else {
+  $mcpJson.mcpServers | Add-Member -NotePropertyName uberdesigner -NotePropertyValue $uberEntry
+}
+$mcpJson | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath $mcpCfgPath -Encoding UTF8
+Write-Host '[DONE] Full self-contained setup complete. Restart Antigravity to load updated skills, rules, REA MCP, and Uberdesigner MCP.'

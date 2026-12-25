@@ -83,11 +83,21 @@ else
   npm install -g rea-agents@latest
 fi
 
-echo "[4/4] Registering REA MCP server in Antigravity & running health check"
+echo "[4/4] Registering REA & Uberdesigner MCP servers in Antigravity & running health check"
 mkdir -p "$(dirname "${MCP_CFG}")"
 if [[ ! -s "${MCP_CFG}" ]]; then
   printf '{"mcpServers":{}}\n' > "${MCP_CFG}"
 fi
 
 (cd "${HOME}" && "${NPM_GLOBAL}/bin/rea" setup --client antigravity --skill=false --yes && "${NPM_GLOBAL}/bin/rea" mcp doctor --json)
+
+# Register Uberdesigner MCP via mcp-remote (OAuth browser login on first run)
+node -e '
+const fs = require("fs");
+const p = process.argv[1];
+const cfg = JSON.parse(fs.readFileSync(p, "utf8"));
+cfg.mcpServers = cfg.mcpServers || {};
+cfg.mcpServers.uberdesigner = { command: "npx", args: ["-y", "mcp-remote", "https://uberdesigner.ai/api/mcp"] };
+fs.writeFileSync(p, JSON.stringify(cfg, null, 2) + "\n", "utf8");
+' "${MCP_CFG}"
 echo "[DONE] Full self-contained setup complete. Add ${NPM_GLOBAL}/bin to PATH if needed and restart Antigravity."
