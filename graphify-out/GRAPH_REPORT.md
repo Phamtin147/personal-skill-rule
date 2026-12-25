@@ -1,18 +1,18 @@
-# Graph Report - personal-skill-rule  (2026-12-23)
+# Graph Report - personal-skill-rule  (2026-12-25)
 
 ## Corpus Check
-- 385 files · ~1,042,327 words
+- 384 files · ~1,042,421 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 176 file(s) not represented in the graph (top: .ttf 108, .csv 53, (none) 7)
-- WARNING: 176 of 664 files seen (27%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
+- WARNING: 176 of 663 files seen (27%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
 
 ## Summary
-- 6979 nodes · 9952 edges · 435 communities (387 shown, 48 thin omitted)
+- 6980 nodes · 9954 edges · 451 communities (403 shown, 48 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 224 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `368bcaf6`
+- Built from commit: `26d9978a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -63,7 +63,7 @@
 - actOnAgentTarget
 - labels
 - transcribe
-- argparse
+- cip/generate.py
 - fontSize
 - labels
 - ports
@@ -88,7 +88,7 @@
 - tools/session_monitor.js
 - REST API Best Practices
 - validate-tokens.cjs
-- input
+- card
 - labels
 - spec
 - securityContext
@@ -99,7 +99,7 @@
 - embed-tokens.cjs
 - RAG Implementation
 - Design
-- document.md
+- render-html.py
 - tools/organize.js
 - ref_path
 - generate-tokens.cjs
@@ -124,7 +124,7 @@
 - ConfigMap <app-name>-multi-config
 - ConfigMap <app-name>-scripts
 - Service <app-name>-headless
-- test_design_system_mode.py
+- TestStyleTaxonomy
 - TestThresholdGate
 - tools/sync_repo.js
 - anime-sub-specialist/tools/pipeline.js
@@ -144,7 +144,7 @@
 - REA
 - generate_logo
 - _generate_with_muapi
-- colorize.md
+- EdgeFin Capstone Development Skill (`Phamtin147/EdgeFin`)
 - kinds
 - interface
 - strategy
@@ -174,7 +174,7 @@
 - Visualize: Direction Comps & Asset Production
 - JavaScript and Electron application artifacts
 - CatalogSummaryLineEndingsTest
-- TestTextLayoutDataContracts
+- input
 - tools/pipeline.js
 - Other format guides
 - TestMetricMath
@@ -300,7 +300,7 @@
 - Quick Reference
 - UV Package Manager
 - HƯỚNG DẪN DỊCH THUẬT & BỐI CẢNH ANIME: [TÊN PHIM]
-- TestNativeDesktopStackFreshness
+- csv
 - Primitive Tokens
 - Colour
 - Scroll scenes
@@ -341,14 +341,14 @@
 - iOS platform
 - Operate mode depth (and Read notes)
 - Shape
-- Read
+- logo/search.py
 - 2.4 Navigable
-- Rule: Workspace Operations, Graphify, UI/UX Craft & Verification Standards
+- $impeccable hooks
 - Service <app-name>-np
 - Android platform
 - Persona-Based Design Testing
 - TestFixtureValidation
-- Extract Flow
+- $type
 - Vector Database Engineer
 - 1.4 Distinguishable
 - GEMINI_GLOBAL_RULES.md
@@ -433,7 +433,7 @@
 - 2.2 Enough Time
 - prompts/AI_TRANSLATION_PROMPT.md
 - creative_ui_scrollytelling.md
-- rules/GRAPHIFY_RULE.md
+- radius
 - political_economy_presentation_standard.md
 - anime-sub-specialist/prompts/AI_TRANSLATION_PROMPT.md
 - anime-sub-specialist/rules/GRAPHIFY_RULE.md
@@ -441,6 +441,22 @@
 - extraction-spec.md
 - html-diagram/SKILL.md
 - Packages and extraction
+- lg
+- sm
+- GeminiModelIdTests
+- none
+- Operate
+- Persuade and Experience
+- 16
+- 1
+- 3
+- 8
+- destructive
+- destructive-foreground
+- muted
+- primary-foreground
+- ring
+- secondary-foreground
 
 ## God Nodes (most connected - your core abstractions)
 1. `TailwindConfigGenerator` - 60 edges
@@ -448,28 +464,28 @@
 3. `Components` - 58 edges
 4. `TestTailwindConfigGenerator` - 41 edges
 5. `DesignSystemGenerator` - 38 edges
-6. `connectSSE()` - 34 edges
-7. `ShadcnInstaller` - 34 edges
+6. `ShadcnInstaller` - 34 edges
+7. `connectSSE()` - 34 edges
 8. `setLiveState()` - 33 edges
 9. `showToast()` - 33 edges
 10. `resumeSession()` - 33 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `enableInlineEdit()` --indirect_call--> `own()`  [INFERRED]
-  skills/impeccable/scripts/live-browser.js → skills/impeccable/scripts/live-browser-dom.js
-- `removalOriginalText()` --indirect_call--> `own()`  [INFERRED]
-  skills/impeccable/scripts/live-browser.js → skills/impeccable/scripts/live-browser-dom.js
-- `TestGeneratedConfigIsValidJs` --uses--> `TailwindConfigGenerator`  [INFERRED]
-  skills/ui-styling/scripts/tests/test_tailwind_config_gen.py → skills/ui-styling/scripts/tailwind_config_gen.py
 - `TestTailwindConfigGenerator` --uses--> `TailwindConfigGenerator`  [INFERRED]
   skills/ui-styling/scripts/tests/test_tailwind_config_gen.py → skills/ui-styling/scripts/tailwind_config_gen.py
 - `TestEndToEndCoherence` --uses--> `DesignSystemGenerator`  [INFERRED]
   skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py → skills/ui-ux-pro-max/scripts/design_system.py
+- `TestLightResultOutputCoherence` --uses--> `DesignSystemGenerator`  [INFERRED]
+  skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py → skills/ui-ux-pro-max/scripts/design_system.py
+- `TestGeneratedConfigIsValidJs` --uses--> `TailwindConfigGenerator`  [INFERRED]
+  skills/ui-styling/scripts/tests/test_tailwind_config_gen.py → skills/ui-styling/scripts/tailwind_config_gen.py
+- `enableInlineEdit()` --indirect_call--> `own()`  [INFERRED]
+  skills/impeccable/scripts/live-browser.js → skills/impeccable/scripts/live-browser-dom.js
 
 ## Import Cycles
 - None detected.
 
-## Communities (435 total, 48 thin omitted)
+## Communities (451 total, 48 thin omitted)
 
 ### Community 0 - "live-browser.js"
 Cohesion: 0.03
@@ -488,12 +504,12 @@ Cohesion: 0.10
 Nodes (41): adjustments(), argv, assetQueries(), ASSETS_PATH, briefStop(), briefWords(), deal(), dealHero() (+33 more)
 
 ### Community 4 - "design_system.py"
-Cohesion: 0.04
-Nodes (30): ansi_ljust(), _button_outline_text_color(), _contrast_ratio(), _derive_dark_palette(), _detect_page_type(), _filter_anti_patterns_for_mode(), format_ascii_box(), add_wrapped() (+22 more)
+Cohesion: 0.03
+Nodes (35): ansi_ljust(), _button_outline_text_color(), _contrast_ratio(), _derive_dark_palette(), _detect_page_type(), _filter_anti_patterns_for_mode(), format_ascii_box(), add_wrapped() (+27 more)
 
 ### Community 5 - "validate_data.py"
-Cohesion: 0.05
-Nodes (49): detect_domain(), _load_csv(), search(), search_all(), _search_csv(), read_rows(), TestAccessibilityGuidance, TestChartsTypographyAndIcons (+41 more)
+Cohesion: 0.07
+Nodes (42): read_rows(), TestAccessibilityGuidance, TestChartsTypographyAndIcons, TestCurrentReactGuidance, TestSemanticColors, _catalog_date(), _check_app_interface_contract(), _check_catalog_contract() (+34 more)
 
 ### Community 6 - "scripts/core.py"
 Cohesion: 0.06
@@ -541,7 +557,7 @@ Nodes (55): actionLabel(), applyConfigureBarChrome(), bindConfigureCountPillTool
 
 ### Community 17 - "subprocess"
 Cohesion: 0.05
-Nodes (18): extract_audio(), format_timestamp_ass(), format_timestamp_srt(), main(), separate_vocals(), extract_audio(), format_timestamp_ass(), format_timestamp_srt() (+10 more)
+Nodes (19): extract_audio(), format_timestamp_ass(), format_timestamp_srt(), main(), separate_vocals(), extract_audio(), format_timestamp_ass(), format_timestamp_srt() (+11 more)
 
 ### Community 18 - "object"
 Cohesion: 0.07
@@ -604,12 +620,12 @@ Cohesion: 0.17
 Nodes (11): args, base, dir, { execSync }, ext, ffmpeg, fs, isCopy (+3 more)
 
 ### Community 33 - "spacing"
-Cohesion: 0.06
-Nodes (34): $type, $value, $type, $value, $type, $value, $type, $value (+26 more)
+Cohesion: 0.09
+Nodes (22): $type, $value, $type, $value, $type, $value, $type, $value (+14 more)
 
 ### Community 35 - "DesignSystemGenerator"
 Cohesion: 0.06
-Nodes (13): DesignSystemGenerator, _resolve_dial(), apply_decision_rules(), _object_without_duplicates(), parse_decision_rules(), _validate_action(), TestReasoningMatch, read_rows() (+5 more)
+Nodes (14): DesignSystemGenerator, apply_decision_rules(), _object_without_duplicates(), parse_decision_rules(), _validate_action(), TestReasoningMatch, read_rows(), split_values() (+6 more)
 
 ### Community 36 - "package.json"
 Cohesion: 0.11
@@ -620,16 +636,16 @@ Cohesion: 0.12
 Nodes (12): { execSync }, fs, path, repoCandidates, repoRoot, { execSync }, ffmpeg, fs (+4 more)
 
 ### Community 38 - "fetch-background.py"
-Cohesion: 0.08
-Nodes (14): format_brief(), format_results(), main(), format_output(), generate_design_brief(), generate_css_for_background(), get_background_image(), get_curated_images() (+6 more)
+Cohesion: 0.15
+Nodes (9): generate_css_for_background(), get_background_image(), get_curated_images(), get_overlay_css(), get_pexels_search_url(), load_backgrounds_config(), load_brand_colors(), main() (+1 more)
 
 ### Community 39 - "createLiveBrowserSessionState"
 Cohesion: 0.19
 Nodes (17): createLiveBrowserSessionState(), clearHandled(), clearScrollY(), clearSession(), isHandled(), loadSession(), markHandled(), nextCheckpointRevision() (+9 more)
 
 ### Community 41 - "color"
-Cohesion: 0.05
-Nodes (37): $type, $value, background, destructive, destructive-foreground, foreground, muted, muted-foreground (+29 more)
+Cohesion: 0.11
+Nodes (19): $type, $value, background, foreground, muted-foreground, primary, primary-hover, secondary (+11 more)
 
 ### Community 42 - "mountSvelteComponentVariant"
 Cohesion: 0.12
@@ -647,13 +663,13 @@ Nodes (18): contact, description, prometheus.io/path, prometheus.io/port, promet
 Cohesion: 0.12
 Nodes (16): context, dockerfile, resources, devices, reservations, services, transcribe, build (+8 more)
 
-### Community 46 - "argparse"
-Cohesion: 0.09
-Nodes (12): build_cip_prompt(), check_logo_required(), generate_cip_set(), generate_with_nano_banana(), load_env(), load_logo_image(), main(), generate_html() (+4 more)
+### Community 46 - "cip/generate.py"
+Cohesion: 0.19
+Nodes (7): build_cip_prompt(), check_logo_required(), generate_cip_set(), generate_with_nano_banana(), load_env(), load_logo_image(), main()
 
 ### Community 47 - "fontSize"
-Cohesion: 0.10
-Nodes (21): $type, $value, $type, $value, $type, $value, $type, $value (+13 more)
+Cohesion: 0.12
+Nodes (16): $type, $value, $type, $value, $type, $value, $type, $value (+8 more)
 
 ### Community 48 - "labels"
 Cohesion: 0.18
@@ -684,8 +700,8 @@ Cohesion: 0.13
 Nodes (15): Ask once, upfront, Build the seed and the edit, Choose the install, Close and report, Desktop app environments from a request, Drive the app, Export, Harder tasks (+7 more)
 
 ### Community 59 - "radius"
-Cohesion: 0.13
-Nodes (22): $type, $value, sm, $type, $value, $type, $value, $type (+14 more)
+Cohesion: 0.19
+Nodes (14): $type, $value, $type, $value, $type, $value, primitive, radius (+6 more)
 
 ### Community 60 - "lint.mjs"
 Cohesion: 0.14
@@ -696,8 +712,8 @@ Cohesion: 0.14
 Nodes (14): podAntiAffinity, sizeLimit, command, image, name, preferredDuringSchedulingIgnoredDuringExecution, affinity, initContainers (+6 more)
 
 ### Community 62 - "design-tokens-starter.json"
-Cohesion: 0.17
-Nodes (11): $type, $value, dark, semantic, $schema, $type, $value, semantic (+3 more)
+Cohesion: 0.15
+Nodes (12): component, $type, $value, dark, semantic, $schema, $type, $value (+4 more)
 
 ### Community 63 - "data"
 Cohesion: 0.18
@@ -727,9 +743,9 @@ Nodes (38): API Keys, Authentication and Authorization, Batch Endpoints, Bearer 
 Cohesion: 0.24
 Nodes (11): extensions, formatReport(), fs, getFiles(), main(), parseArgs(), path, patterns (+3 more)
 
-### Community 72 - "input"
-Cohesion: 0.12
-Nodes (22): $type, $value, radius, border, padding, radius, shadow, border (+14 more)
+### Community 72 - "card"
+Cohesion: 0.20
+Nodes (12): $type, $value, bg, bg, padding, shadow, card, bg (+4 more)
 
 ### Community 73 - "labels"
 Cohesion: 0.23
@@ -771,9 +787,9 @@ Nodes (37): 1. Metadata Filtering, 1. Vector Databases, 2. Embeddings, 2. Maxima
 Cohesion: 0.05
 Nodes (36): Banner Design (Built-in), Banner: Design Rules, Banner: Quick Size Reference, Banner: Top Art Styles, Banner: Workflow, CIP Design (Built-in), CIP: Generate Brief, CIP: Generate Mockups (+28 more)
 
-### Community 84 - "document.md"
-Cohesion: 0.18
-Nodes (10): Pitfalls, Seed mode, Step 1: Route through new-work's workshop, Step 2: Write seed DESIGN.md, Step 3: Confirm, Style guidelines, The frontmatter: token schema, The markdown body: eight sections (canonical order) (+2 more)
+### Community 84 - "render-html.py"
+Cohesion: 0.23
+Nodes (4): generate_html(), get_deliverable_info(), get_image_base64(), main()
 
 ### Community 85 - "tools/organize.js"
 Cohesion: 0.16
@@ -788,24 +804,24 @@ Cohesion: 0.36
 Nodes (9): flattenTokens(), fs, generateCSS(), generateTailwind(), main(), parseArgs(), path, resolveReference() (+1 more)
 
 ### Community 88 - "button"
-Cohesion: 0.12
-Nodes (19): $type, $value, bg, fg, font-size, hover-bg, padding-x, bg (+11 more)
+Cohesion: 0.20
+Nodes (10): fg, font-size, hover-bg, button, $type, $value, $type, $value (+2 more)
 
 ### Community 89 - "duration"
-Cohesion: 0.18
-Nodes (11): fast, normal, slow, $type, $value, $type, $value, primitive (+3 more)
+Cohesion: 0.20
+Nodes (10): fast, normal, slow, $type, $value, $type, $value, duration (+2 more)
 
 ### Community 93 - "Distributed Tracing"
 Cohesion: 0.05
 Nodes (36): Adaptive Sampling, Application Instrumentation, Best Practices, Context Propagation, Correlated Logs, Distributed Tracing, Distributed Tracing Concepts, Do not use this skill when (+28 more)
 
 ### Community 94 - "new-work.md"
-Cohesion: 0.06
-Nodes (28): Recommended Actions, Craft (deprecated alias), Monorepo notes, Opting out of the boot check, Step 1: Run the pass, Step 2: Act by severity, Step 3: Deprecated fields are binding, Step 4: Do not overclaim on truth drift (+20 more)
+Cohesion: 0.07
+Nodes (25): Recommended Actions, Craft (deprecated alias), Monorepo notes, Opting out of the boot check, Step 1: Run the pass, Step 2: Act by severity, Step 3: Deprecated fields are binding, Step 4: Do not overclaim on truth drift (+17 more)
 
 ### Community 98 - "live.md"
-Cohesion: 0.07
-Nodes (26): Step 1: Parse the request, Step 2: Reuse the page, then start, Step 3: Generate, Step 4: Accept and close, Cleanup, Exit, First-time setup, Handle `accept` (+18 more)
+Cohesion: 0.06
+Nodes (33): Apply at system scale, Audit before choosing, Choose a strategy, Contrast and perception, Live-mode signature params, Verify, Visitor mode, Step 1: Parse the request (+25 more)
 
 ### Community 99 - "configmap-template.yaml"
 Cohesion: 0.22
@@ -858,10 +874,6 @@ Nodes (7): apiVersion, data, kind, metadata, healthcheck.sh, init.sh, ConfigMap 
 ### Community 114 - "Service <app-name>-headless"
 Cohesion: 0.29
 Nodes (7): Service <app-name>-headless, apiVersion, kind, metadata, spec, clusterIP, publishNotReadyAddresses
-
-### Community 115 - "test_design_system_mode.py"
-Cohesion: 0.10
-Nodes (6): _query_wants_dark(), _resolve_color_mode(), _style_is_dark_primary(), TestModeResolution, read_rows(), TestStyleTaxonomy
 
 ### Community 117 - "tools/sync_repo.js"
 Cohesion: 0.29
@@ -927,9 +939,9 @@ Nodes (4): enhance_prompt(), generate_batch(), generate_logo(), main()
 Cohesion: 0.36
 Nodes (6): _generate_with_muapi(), _muapi_error(), _muapi_output_url(), _muapi_response_objects(), _muapi_response_value(), _muapi_result_url()
 
-### Community 135 - "colorize.md"
-Cohesion: 0.25
-Nodes (7): Apply at system scale, Audit before choosing, Choose a strategy, Contrast and perception, Live-mode signature params, Verify, Visitor mode
+### Community 135 - "EdgeFin Capstone Development Skill (`Phamtin147/EdgeFin`)"
+Cohesion: 0.22
+Nodes (8): 1. Repository & Local Environment Activation, 2. Canonical Documentation Map (Read Before Coding), 3. Core Engineering Workflows, 4. Verification & Git Hygiene Checklist, A. Mobile App (`mobile/` — Flutter + Native Android Kotlin), B. On-Device AI Pipeline (`ai-pipeline/` — ROCm GPU -> ONNX / GGUF), C. Backend & Web Admin MLOps (`backend/` + `web-admin/`), EdgeFin Capstone Development Skill (`Phamtin147/EdgeFin`)
 
 ### Community 136 - "kinds"
 Cohesion: 0.40
@@ -1034,6 +1046,10 @@ Nodes (5): After approval: the comp becomes a spec, Generate three compositional
 ### Community 163 - "JavaScript and Electron application artifacts"
 Cohesion: 0.33
 Nodes (6): Inventory route candidates without returning the application graph, JavaScript and Electron application artifacts, Read a module without repeating analysis, Recover an oversized display, Reusing application Evidence, Trace only the remaining question
+
+### Community 165 - "input"
+Cohesion: 0.29
+Nodes (8): padding-x, input, $type, $value, focus-ring, padding-x, $type, $value
 
 ### Community 166 - "tools/pipeline.js"
 Cohesion: 0.33
@@ -1176,8 +1192,8 @@ Cohesion: 0.08
 Nodes (23): Best Practices, Chart.js Integration, Command, Component Spec Pattern, Contextual Decision Flow, Decision System CSVs, Design System, Integration (+15 more)
 
 ### Community 205 - "document.md"
-Cohesion: 0.15
-Nodes (13): Component translation rules, Narrative mapping, Scan mode (approach C: auto-extract, then confirm descriptive language), Schema, Step 1: Find the design assets, Step 2: Auto-extract what can be auto-extracted, Step 2b: Stage the frontmatter, Step 3: Ask the user for qualitative language (+5 more)
+Cohesion: 0.08
+Nodes (23): Component translation rules, Narrative mapping, Pitfalls, Scan mode (approach C: auto-extract, then confirm descriptive language), Schema, Seed mode, Step 1: Find the design assets, Step 1: Route through new-work's workshop (+15 more)
 
 ### Community 206 - "Prompt Optimization Guide"
 Cohesion: 0.08
@@ -1268,8 +1284,8 @@ Cohesion: 0.10
 Nodes (20): 1. Go Concurrency Primitives, 2. Go Concurrency Mantra, Best Practices, Core Concepts, Do's, Don'ts, Go Concurrency Patterns, Go Concurrency Patterns Implementation Playbook (+12 more)
 
 ### Community 228 - "impeccable/SKILL.md"
-Cohesion: 0.08
-Nodes (21): Before you finish, Scope is sovereign, The amplification, The skeleton test, Why it reads flat, Craft floor, Refuse, Verify (+13 more)
+Cohesion: 0.07
+Nodes (22): Before you finish, Scope is sovereign, The amplification, The skeleton test, Why it reads flat, Craft floor, Refuse, Verify (+14 more)
 
 ### Community 229 - "The Toolkit"
 Cohesion: 0.10
@@ -1527,6 +1543,10 @@ Nodes (12): Best Practices Summary, Command Reference, Common Issues, Essential 
 Cohesion: 0.15
 Nodes (12): 1. THÔNG TIN TỔNG QUAN, 2. TÓM TẮT BỐI CẢNH THẾ GIỚI & CỐT TRUYỆN, 3.1. [Tên Nhân Vật 1], 3.2. [Tên Nhân Vật 2], 3. HỒ SƠ NHÂN VẬT, 4. MA TRẬN ĐẠI TỪ XƯNG HÔ (PRONOUN MATRIX), 5.1. Kỹ năng & Chiêu thức, 5.2. Địa danh & Tổ chức (+4 more)
 
+### Community 293 - "csv"
+Cohesion: 0.06
+Nodes (10): detect_domain(), _load_csv(), search(), search_all(), _search_csv(), _rows(), TestNativeDesktopStackFreshness, read_rows() (+2 more)
+
 ### Community 294 - "Primitive Tokens"
 Cohesion: 0.17
 Nodes (11): Border Radius, Color Scales, Gray Scale, Motion / Duration, Primary Colors (Blue), Primitive Tokens, Shadows, Spacing Scale (+3 more)
@@ -1683,17 +1703,13 @@ Nodes (9): Color, Components, Layout, Motion, Operate mode depth (and Read notes
 Cohesion: 0.22
 Nodes (8): Cadence, Confirm and stop, Phase 1: Discovery interview, Phase 2: Resolve the design direction, Phase 3: Write the brief, Round 1: purpose, people, and outcome, Round 2: material, behavior, and boundaries, Shape
 
-### Community 334 - "Read"
-Cohesion: 0.50
-Nodes (3): Comps, Directions, Read
-
 ### Community 335 - "2.4 Navigable"
 Cohesion: 0.22
 Nodes (9): 2.4.11 Focus Not Obscured (Level AA) - WCAG 2.2, 2.4.1 Bypass Blocks (Level A), 2.4.2 Page Titled (Level A), 2.4.3 Focus Order (Level A), 2.4.4 Link Purpose (In Context) (Level A), 2.4.6 Headings and Labels (Level AA), 2.4.7 Focus Visible (Level AA), 2.4 Navigable (+1 more)
 
-### Community 336 - "Rule: Workspace Operations, Graphify, UI/UX Craft & Verification Standards"
-Cohesion: 0.25
-Nodes (7): 1. BẮT BUỘC TỰ ĐỘNG TẠO & SỬ DỤNG GRAPHIFY (100% Mọi tác vụ), 2. Tiêu chuẩn UI/UX & Thủ công Frontend (100% Bắt buộc), 3. Quy chuẩn Icon Bắt buộc & Triệt tiêu Icon AI Slop (100% Tuyệt đối), 4. Kiểm thử & Thẩm định Trực quan (Visual Inspection Loop), 5. Quy chuẩn Mermaid Diagram (Tuyệt đối không dùng Mindmap / Header lỗi), 6. Tiêu chuẩn Sao lưu & Đẩy lên Repo (100% Full Độc lập — Không phụ thuộc link ngoài), Rule: Workspace Operations, Graphify, UI/UX Craft & Verification Standards
+### Community 336 - "$impeccable hooks"
+Cohesion: 0.33
+Nodes (6): Constraints, Failure modes, Flow, $impeccable hooks, Routing, Triage findings
 
 ### Community 337 - "Service <app-name>-np"
 Cohesion: 0.50
@@ -1707,9 +1723,9 @@ Nodes (8): Android platform, Color & theming, Components & motion, Layout & stru
 Cohesion: 0.25
 Nodes (8): 1. Impatient Power User: "Alex", 2. Confused First-Timer: "Jordan", 3. Accessibility-Dependent User: "Sam", 4. Deliberate Stress Tester: "Riley", 5. Distracted Mobile User: "Casey", Persona-Based Design Testing, Project-Specific Personas, Selecting Personas
 
-### Community 341 - "Extract Flow"
-Cohesion: 0.25
-Nodes (7): Extract Flow, Step 1: Discover the Design System, Step 2: Identify Patterns, Step 3: Plan Extraction, Step 4: Extract & Enrich, Step 5: Migrate, Step 6: Document
+### Community 341 - "$type"
+Cohesion: 0.60
+Nodes (5): $type, $value, border, border, border
 
 ### Community 342 - "Vector Database Engineer"
 Cohesion: 0.25
@@ -1788,8 +1804,8 @@ Cohesion: 0.29
 Nodes (6): Do not use this skill when, Instructions, Resources, Safety, Use this skill when, WCAG Audit Patterns
 
 ### Community 362 - "Rule: FPT University Student & Capstone Team Profile (EdgeFin)"
-Cohesion: 0.33
-Nodes (5): 1. Thông tin Cá nhân (Chủ máy / Primary User), 2. Danh sách Nhóm Đồ án / KLTN (03 Thành viên), 3. Thông tin Đề tài Khóa luận Tốt nghiệp (Capstone Project — KLTN), 4. Quy tắc Tự động Điền & Đồng bộ, Rule: FPT University Student & Capstone Team Profile (EdgeFin)
+Cohesion: 0.25
+Nodes (7): 1. Thông tin Cá nhân (Chủ máy / Primary User), 2. Danh sách Giảng viên Hướng dẫn (02 Supervisors) & Nhóm Đồ án (03 Thành viên), 3. Thông tin Đề tài Khóa luận Tốt nghiệp (Capstone Project — KLTN), 4. Quy tắc Tự động Điền & Đồng bộ, Giảng viên Hướng dẫn (Supervisors — SEP490), Rule: FPT University Student & Capstone Team Profile (EdgeFin), Thành viên Nhóm KLTN (03 Thành viên — Chuyên ngành SE)
 
 ### Community 363 - "API Design Principles"
 Cohesion: 0.33
@@ -2019,24 +2035,88 @@ Nodes (3): Pattern 8: Installing Python Versions, Pattern 9: Setting Python Vers
 Cohesion: 0.67
 Nodes (3): 2.2.1 Timing Adjustable (Level A), 2.2.2 Pause, Stop, Hide (Level A), 2.2 Enough Time
 
+### Community 426 - "radius"
+Cohesion: 0.60
+Nodes (5): radius, radius, radius, $type, $value
+
+### Community 435 - "lg"
+Cohesion: 0.60
+Nodes (5): lg, $type, $value, lg, lg
+
+### Community 436 - "sm"
+Cohesion: 0.60
+Nodes (5): sm, sm, sm, $type, $value
+
+### Community 438 - "none"
+Cohesion: 0.67
+Nodes (4): $type, $value, none, none
+
+### Community 439 - "Operate"
+Cohesion: 0.50
+Nodes (3): Comps, Directions, Operate
+
+### Community 440 - "Persuade and Experience"
+Cohesion: 0.50
+Nodes (3): Comps, Directions, Persuade and Experience
+
+### Community 441 - "16"
+Cohesion: 0.67
+Nodes (3): $type, $value, 16
+
+### Community 442 - "1"
+Cohesion: 0.67
+Nodes (3): $type, $value, 1
+
+### Community 443 - "3"
+Cohesion: 0.67
+Nodes (3): $type, $value, 3
+
+### Community 444 - "8"
+Cohesion: 0.67
+Nodes (3): $type, $value, 8
+
+### Community 445 - "destructive"
+Cohesion: 0.67
+Nodes (3): destructive, $type, $value
+
+### Community 446 - "destructive-foreground"
+Cohesion: 0.67
+Nodes (3): destructive-foreground, $type, $value
+
+### Community 447 - "muted"
+Cohesion: 0.67
+Nodes (3): muted, $type, $value
+
+### Community 448 - "primary-foreground"
+Cohesion: 0.67
+Nodes (3): primary-foreground, $type, $value
+
+### Community 449 - "ring"
+Cohesion: 0.67
+Nodes (3): ring, $type, $value
+
+### Community 450 - "secondary-foreground"
+Cohesion: 0.67
+Nodes (3): secondary-foreground, $type, $value
+
 ## Knowledge Gaps
 - **1 isolated node(s):** `PATH`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 4323 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 4322 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **48 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `ShadcnInstaller` connect `ShadcnInstaller` to `subprocess`?**
-  _High betweenness centrality (0.006) - this node is a cross-community bridge._
+- **Why does `DesignSystemGenerator` connect `DesignSystemGenerator` to `subprocess`, `design_system.py`?**
+  _High betweenness centrality (0.002) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `TailwindConfigGenerator` (e.g. with `TestGeneratedConfigIsValidJs` and `TestTailwindConfigGenerator`) actually correct?**
   _`TailwindConfigGenerator` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `PATH` to the rest of the system?**
   _1 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `live-browser.js` be split into smaller, more focused modules?**
   _Cohesion score 0.032703488372093026 - nodes in this community are weakly interconnected._
-- **Why does `TailwindConfigGenerator` connect `TailwindConfigGenerator` to `TestTailwindConfigGenerator`, `.add_plugins`, `.validate_config`, `.add_colors`, `argparse`, `subprocess`, `.generate_config_string`, `main`, `.test_node_check_parses_generated_config`, `._base_config`, `.write_config`?**
-  _High betweenness centrality (0.003) - this node is a cross-community bridge._
+- **Why does `ShadcnInstaller` connect `ShadcnInstaller` to `subprocess`?**
+  _High betweenness centrality (0.002) - this node is a cross-community bridge._
 - **Should `applyEditing` be split into smaller, more focused modules?**
   _Cohesion score 0.05858585858585859 - nodes in this community are weakly interconnected._
 - **Why does `PromptOptimizer` connect `PromptOptimizer` to `optimize-prompt.py`?**

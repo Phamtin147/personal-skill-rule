@@ -1,6 +1,6 @@
 ﻿---
-trigger: always_on
-description: "Authoritative student profile, 3-member FPT University Capstone Project (KLTN) team roster (Pham Trung Tin, Pham Huynh Sum, Le Kien Cuong), 2 supervisors (Le Van Khang, Nguyen Dang Khoa), and EdgeFin project metadata for auto-filling docs, reports, slides, videos, code headers, forms, and emails."
+trigger: model_decision
+description: "Apply whenever working on FPT University coursework, Capstone/KLTN (SEP490), EdgeFin, SRS/SDD/Test Plan/WBS/reports, slides, demo scripts, code headers, forms, or emails needing student profile (Pham Trung Tin, QE190087), 3-member team roster, 2 supervisors, or EdgeFin metadata."
 ---
 
 # Rule: FPT University Student & Capstone Team Profile (EdgeFin)

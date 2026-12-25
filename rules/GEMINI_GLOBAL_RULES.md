@@ -15,7 +15,7 @@
 
 # Workspace & Codebase Operations (100% Mandatory)
 - **Always Auto-Graphify First**: For ANY task (coding, tooling, scripts, configs, documentation, debugging, or analyzing), ALWAYS automatically generate or update `graphify` on the current root working directory (`folder root`) immediately as the first action. Do NOT wait for code-specific tasks or explicit user prompts.
-- **Navigate & Read via Graphify**: Always use the generated `graphify-out/` (knowledge graph, `GRAPH_REPORT.md`, community clusters, node paths) to deeply understand the workspace, locate files, trace dependencies, and read/inspect the system before and while making changes.
+- **Navigate & Read via Graphify**: Always use `graphify-out/` (`graphify query "<question>"`, `graphify path "<A>" "<B>"`, `graphify explain "<concept>"`, `wiki/index.md`, or `GRAPH_REPORT.md`) before reading raw files, and run `graphify update .` after modifying code files.
 
 # UI/UX, Frontend & Icon Standards (100% Mandatory)
 - **High Taste & Craftsmanship**: Every frontend, web, mobile, or interface task must 100% apply the principles of `ui-ux-pro-max`, `design-taste-frontend` (tasteskill v2 anti-slop art direction), and `impeccable`. No generic, sloppy, or bland AI-generated interfaces. Enforce intentional typography, distinctive palettes, spatial rhythm, micro-interactions, and accessible contrast.

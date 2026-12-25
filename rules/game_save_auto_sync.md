@@ -1,6 +1,6 @@
 ---
-trigger: always_on
-description: "Mandatory rule: whenever handling any PC game task (installing, modding, configuring, troubleshooting, optimizing, translating, or restoring saves), automatically sync all updated game saves and non-sensitive game configs into backup-game-save and push to https://github.com/Phamtin147/backup-game-save."
+trigger: model_decision
+description: "Apply whenever handling any PC game task (installing, modding, configuring, troubleshooting, optimizing, Vietnamese patching, trainers, or moving/restoring saves): automatically sync updated game saves and non-sensitive configs into backup-game-save and push to https://github.com/Phamtin147/backup-game-save."
 ---
 
 # Rule: Auto-Sync & Push Game Saves (`backup-game-save`)

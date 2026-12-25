@@ -39,13 +39,14 @@ personal-skill-rule/
 │   ├── anime-sub-specialist/   # Chuyên gia dịch thuật phụ đề Anime chuẩn văn phong Fansub Việt
 │   ├── prm-flutter-firebase/   # Quy chuẩn hoàn thiện bài thi thực hành PRM Flutter + Firebase
 │   └── ... (đầy đủ 85 skills chuyên sâu mọi lĩnh vực)
-├── rules/                      # BỘ QUY TẮC TOÀN CỤC (GLOBAL AUTONOMOUS RULES)
-│   ├── GEMINI_GLOBAL_RULES.md  # Quy tắc tối cao: Zero Option Modals, Full Automation, Auto-Graphify
-│   ├── code_ui_craft_standard.md # Chuẩn mực đọc code qua Graphify, UI/UX Craft và Soi ảnh chụp
-│   ├── fpt_capstone_team_profile.md # Hồ sơ cá nhân (Phạm Trung Tín), nhóm KLTN 3 thành viên & đề tài EdgeFin
-│   ├── ANIME_SUB_RULES.md      # Quy tắc dịch thuật, ma trận xưng hô chéo anime và ghi công
-│   ├── video_editing_automation.md # Quy trình tự động edit video, VFX & render MP4 từ footage gốc (FFmpeg/Remotion/AE/Blender)
-│   └── creative_ui_scrollytelling.md # Chuẩn mực web cuộn scrollytelling Awwwards (GSAP + WebGL)
+├── rules/                      # BỘ QUY TẮC TỐI ƯU (1 GLOBAL + 6 ON-DEMAND DOMAIN RULES)
+│   ├── GEMINI_GLOBAL_RULES.md  # Quy tắc toàn cục duy nhất: Zero Option Modals, OS/Elevation, Graphify, UI/UX, Mermaid, Backup & Repo Map
+│   ├── fpt_capstone_team_profile.md # [On-demand] Hồ sơ cá nhân (Phạm Trung Tín), nhóm KLTN 3 thành viên & đề tài EdgeFin
+│   ├── game_save_auto_sync.md  # [On-demand] Tự động đồng bộ & push save game PC lên backup-game-save
+│   ├── ANIME_SUB_RULES.md      # [On-demand] Quy tắc dịch thuật, ma trận xưng hô chéo anime và ghi công
+│   ├── video_editing_automation.md # [On-demand] Quy trình tự động edit video, VFX & render MP4 từ footage gốc (FFmpeg/Remotion/AE/Blender)
+│   ├── creative_ui_scrollytelling.md # [On-demand] Chuẩn mực web cuộn scrollytelling Awwwards (GSAP + WebGL)
+│   └── political_economy_presentation_standard.md # [On-demand] Chuẩn slide & kịch bản thuyết trình KTCT / MLN
 ├── graphify-out/               # ĐỒ THỊ TRI THỨC CODEBASE TOÀN DIỆN
 │   ├── graph.json              # 6.820 nodes, 9.795 edges, 434 cụm kiến trúc AST
 │   └── manifest.json           # Danh mục định danh quan hệ toàn bộ kho lưu trữ
