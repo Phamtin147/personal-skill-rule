@@ -1,6 +1,6 @@
 ﻿---
 trigger: always_on
-description: "Authoritative student profile, 3-member FPT University Capstone Project (KLTN) team roster (Pham Trung Tin, Pham Huynh Sum, Le Kien Cuong), 2 supervisors (Le Khang, Nguyen Khoa), and EdgeFin project metadata for auto-filling docs, reports, slides, videos, code headers, forms, and emails."
+description: "Authoritative student profile, 3-member FPT University Capstone Project (KLTN) team roster (Pham Trung Tin, Pham Huynh Sum, Le Kien Cuong), 2 supervisors (Le Van Khang, Nguyen Dang Khoa), and EdgeFin project metadata for auto-filling docs, reports, slides, videos, code headers, forms, and emails."
 ---
 
 # Rule: FPT University Student & Capstone Team Profile (EdgeFin)
@@ -22,8 +22,8 @@ description: "Authoritative student profile, 3-member FPT University Capstone Pr
 ### Giảng viên Hướng dẫn (Supervisors — SEP490)
 | STT | Họ và tên | Số điện thoại | Email | Học vị |
 | :-: | :--- | :--- | :--- | :-: |
-| Supervisor 1 | **Lê Khang** | `0342611386` | `khanglv4@fpt.edu.vn` | `Mr.` |
-| Supervisor 2 | **Nguyễn Khoa** | `0984290981` | `khoand96@fe.edu.vn` | `Mr.` |
+| Supervisor 1 | **Lê Văn Khang** | `0342611386` | `khanglv4@fpt.edu.vn` | `Mr.Khang` |
+| Supervisor 2 | **Nguyễn Đăng Khoa** | `0984290981` | `khoand96@fe.edu.vn` | `Mr.Khoa` |
 
 ### Thành viên Nhóm KLTN (03 Thành viên — Chuyên ngành SE)
 | STT | Họ và tên | MSSV | Số điện thoại | Email | Vai trò |
@@ -57,5 +57,6 @@ description: "Authoritative student profile, 3-member FPT University Capstone Pr
   - **Lê Kiên Cường (`HE191111` — 33%)**: Backend `FastAPI + PostgreSQL 17` (Auth, Zero-Knowledge Account E2E Sync, Dynamic Bank Whitelist/Schema Registry), Web Admin MLOps Portal (OTA Model Registry & Benchmark Dashboard), CI/CD & kiểm thử bảo mật MitM/QA.
 
 ## 4. Quy tắc Tự động Điền & Đồng bộ
-- **Đồ án nhóm / KLTN**: Tự động điền đầy đủ bảng 02 GVHD (Lê Khang, Nguyễn Khoa), bảng 03 thành viên (Phạm Trung Tín làm Trưởng nhóm), tên trường, cơ sở Quy Nhơn, học kỳ `Spring 2027` và thông tin đề tài `EdgeFin` vào trang bìa, header/footer tài liệu, SRS/SDD/WBS, slide thuyết trình, kịch bản video demo, README và email mà không cần hỏi lại người dùng.
+- **Đồ án nhóm / KLTN**: Tự động điền đầy đủ bảng 02 GVHD (Lê Văn Khang, Nguyễn Đăng Khoa), bảng 03 thành viên (Phạm Trung Tín làm Trưởng nhóm), tên trường, cơ sở Quy Nhơn, học kỳ `Spring 2027` và thông tin đề tài `EdgeFin` vào trang bìa, header/footer tài liệu, SRS/SDD/WBS, slide thuyết trình, kịch bản video demo, README và email mà không cần hỏi lại người dùng.
 - **Bài tập / dự án cá nhân**: Tự động điền thông tin cá nhân của **Phạm Trung Tín (`QE190087`)**.
+
