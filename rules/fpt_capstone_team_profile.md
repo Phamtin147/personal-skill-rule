@@ -38,7 +38,7 @@ description: "Authoritative student profile, 3-member FPT University Capstone Pr
 
 ## 3. Thông tin Đề tài Khóa luận Tốt nghiệp (Capstone Project — KLTN)
 - **Repository chính (Tag: `đồ án`)**: `https://github.com/Phamtin147/EdgeFin` (Branch: `main`, Local: `D:\Dev\EdgeFin` kèm junction `~/.gemini/antigravity/scratch/EdgeFin` trên Windows / `~/EdgeFin` trên Linux)
-- **Học kỳ**: `Spring 2027` (mã môn `SEP490`, chuyên ngành `SE / <ES>`)
+- **Học kỳ**: `Spring 2027` (mã môn `SEP490`, chuyên ngành `SE / <IS>`)
 - **Quy mô nhóm**: `03 thành viên` (Chuyên ngành SE — xác nhận Phương án 1 với FUQN: giữ 03 thành viên và triển khai 04 hạng mục AI cốt lõi on-device)
 - **Tên viết tắt (Abbreviation)**: `EdgeFin`
 - **Tên tiếng Anh (English Title)**: `EdgeFin: Privacy-First Personal Expense Management via On-Device AI and Event-Driven Notification Parsing`
@@ -59,5 +59,6 @@ description: "Authoritative student profile, 3-member FPT University Capstone Pr
 ## 4. Quy tắc Tự động Điền & Đồng bộ
 - **Đồ án nhóm / KLTN**: Tự động điền đầy đủ bảng 02 GVHD (Lê Văn Khang, Nguyễn Đăng Khoa), bảng 03 thành viên (Phạm Trung Tín làm Trưởng nhóm), tên trường, cơ sở Quy Nhơn, học kỳ `Spring 2027` và thông tin đề tài `EdgeFin` vào trang bìa, header/footer tài liệu, SRS/SDD/WBS, slide thuyết trình, kịch bản video demo, README và email mà không cần hỏi lại người dùng.
 - **Bài tập / dự án cá nhân**: Tự động điền thông tin cá nhân của **Phạm Trung Tín (`QE190087`)**.
+
 
 
