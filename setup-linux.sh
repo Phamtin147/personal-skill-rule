@@ -5,10 +5,12 @@
 set -euo pipefail
 
 SKIP_MCP=0
+WITH_REA=0
 LATEST_ONLINE=0
 for arg in "$@"; do
   case "$arg" in
     --skip-mcp) SKIP_MCP=1 ;;
+    --with-rea) WITH_REA=1 ;;
     --latest-online) LATEST_ONLINE=1 ;;
   esac
 done
@@ -30,11 +32,21 @@ if [[ -n "${LOCAL_SUFFIX}" ]]; then
 fi
 
 echo "[2/4] Syncing standalone skills, rules, assets & plugin.json -> Antigravity plugin"
+rm -rf "${PLUGIN_DIR}/skills"
 mkdir -p "${PLUGIN_DIR}/assets" "${PLUGIN_DIR}/skills" "${PLUGIN_DIR}/rules"
 cp -f "${REPO_ROOT}/plugin.json" "${PLUGIN_DIR}/plugin.json"
 cp -f "${REPO_ROOT}/README.md" "${PLUGIN_DIR}/README.md"
 cp -aL "${REPO_ROOT}/assets/." "${PLUGIN_DIR}/assets/"
 cp -aL "${REPO_ROOT}/skills/." "${PLUGIN_DIR}/skills/"
+
+# Install bundled offline rtk (Rust Token Killer) binary -> ~/.local/bin/rtk
+RTK_TGZ="${REPO_ROOT}/tools/rtk/rtk-oss-x86_64-unknown-linux-musl.tar.gz"
+if [[ -f "${RTK_TGZ}" ]]; then
+  mkdir -p "${HOME}/.local/bin"
+  tar -xzf "${RTK_TGZ}" -C "${HOME}/.local/bin"
+  chmod +x "${HOME}/.local/bin/rtk" 2>/dev/null || true
+  echo "Installed bundled rtk -> ${HOME}/.local/bin/rtk"
+fi
 
 for f in "${REPO_ROOT}/rules/"*.md; do
   base="$(basename "$f")"
@@ -74,22 +86,28 @@ mkdir -p "${NPM_GLOBAL}"
 npm config set prefix "${NPM_GLOBAL}"
 export PATH="${NPM_GLOBAL}/bin:${PATH}"
 
-TARBALL="$(ls -1 "${REPO_ROOT}/mcp-servers/rea"/rea-agents-*.tgz 2>/dev/null | sort -V | tail -n 1 || true)"
-if [[ "${LATEST_ONLINE}" -eq 0 && -n "${TARBALL}" ]]; then
-  echo "Installing REA MCP server from bundled local package: $(basename "${TARBALL}")"
-  npm install -g "${TARBALL}" --offline || npm install -g "${TARBALL}"
-else
-  echo "Installing latest rea-agents from npm registry..."
-  npm install -g rea-agents@latest
+if [[ "${WITH_REA}" -eq 1 ]]; then
+  TARBALL="$(ls -1 "${REPO_ROOT}/mcp-servers/rea"/rea-agents-*.tgz 2>/dev/null | sort -V | tail -n 1 || true)"
+  if [[ "${LATEST_ONLINE}" -eq 0 && -n "${TARBALL}" ]]; then
+    echo "Installing REA MCP server from bundled local package: $(basename "${TARBALL}")"
+    npm install -g "${TARBALL}" --offline || npm install -g "${TARBALL}"
+  else
+    echo "Installing latest rea-agents from npm registry..."
+    npm install -g rea-agents@latest
+  fi
 fi
 
-echo "[4/4] Registering REA & Uberdesigner MCP servers in Antigravity & running health check"
+echo "[4/4] Registering MCP servers in Antigravity"
 mkdir -p "$(dirname "${MCP_CFG}")"
 if [[ ! -s "${MCP_CFG}" ]]; then
   printf '{"mcpServers":{}}\n' > "${MCP_CFG}"
 fi
 
-(cd "${HOME}" && "${NPM_GLOBAL}/bin/rea" setup --client antigravity --skill=false --yes && "${NPM_GLOBAL}/bin/rea" mcp doctor --json)
+if [[ "${WITH_REA}" -eq 1 ]]; then
+  (cd "${HOME}" && "${NPM_GLOBAL}/bin/rea" setup --client antigravity --skill=false --yes && "${NPM_GLOBAL}/bin/rea" mcp doctor --json)
+else
+  echo "REA MCP left disabled by default (~1,650 tokens saved). Re-run with --with-rea when needed."
+fi
 
 # Register Uberdesigner MCP via mcp-remote (OAuth browser login on first run)
 node -e '

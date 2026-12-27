@@ -6,6 +6,7 @@
 #>
 param(
   [switch]$SkipMcp,
+  [switch]$WithRea,
   [switch]$LatestOnline
 )
 
@@ -35,13 +36,26 @@ New-Item -ItemType Directory -Path $pluginDir -Force | Out-Null
 Copy-Item -LiteralPath (Join-Path $repoRoot 'plugin.json') -Destination (Join-Path $pluginDir 'plugin.json') -Force
 Copy-Item -LiteralPath (Join-Path $repoRoot 'README.md') -Destination (Join-Path $pluginDir 'README.md') -Force
 
-# Sync assets & skills (full standalone copy, preserving nothing stale)
+# Sync assets & skills (full standalone mirror so archived skills are not left stale in plugin)
 foreach ($sub in @('assets', 'skills')) {
   $src = Join-Path $repoRoot $sub
   $dst = Join-Path $pluginDir $sub
   New-Item -ItemType Directory -Path $dst -Force | Out-Null
-  & robocopy $src $dst /E /R:2 /W:1 /NFL /NDL /NJH /NJS /NC /NS | Out-Null
+  & robocopy $src $dst /MIR /R:2 /W:1 /NFL /NDL /NJH /NJS /NC /NS | Out-Null
   if ($LASTEXITCODE -ge 8) { throw "robocopy failed for $sub (exit $LASTEXITCODE)" }
+}
+
+# Install bundled offline rtk (Rust Token Killer) binary -> %LOCALAPPDATA%\Programs\rtk
+$rtkZip = Join-Path $repoRoot 'tools\rtk\rtk-oss-x86_64-pc-windows-msvc.zip'
+if (Test-Path -LiteralPath $rtkZip) {
+  $rtkDir = Join-Path $env:LOCALAPPDATA 'Programs\rtk'
+  New-Item -ItemType Directory -Path $rtkDir -Force | Out-Null
+  Expand-Archive -Path $rtkZip -DestinationPath $rtkDir -Force
+  $userPath = [Environment]::GetEnvironmentVariable('Path', 'User')
+  if ($userPath -notlike "*$rtkDir*") {
+    [Environment]::SetEnvironmentVariable('Path', "$userPath;$rtkDir", 'User')
+  }
+  Write-Host "Installed bundled rtk -> $rtkDir"
 }
 
 # Sync rules (excluding GEMINI_GLOBAL_RULES.md, preserving existing plugin YAML frontmatter if repo file lacks it)
@@ -64,7 +78,7 @@ if ($SkipMcp) {
   exit 0
 }
 
-Write-Host '[3/4] Checking Node.js & installing bundled REA MCP server'
+Write-Host '[3/4] Checking Node.js & optional REA MCP server'
 $env:Path = "C:\Program Files\nodejs;$env:APPDATA\npm;" + $env:Path
 $nodeExe = 'C:\Program Files\nodejs\node.exe'
 if (-not (Test-Path -LiteralPath $nodeExe) -and -not (Get-Command node -ErrorAction SilentlyContinue)) {
@@ -77,37 +91,43 @@ if (-not (Test-Path -LiteralPath $nodeExe) -and -not (Get-Command node -ErrorAct
   }
 }
 
-$npmCmd = if (Test-Path 'C:\Program Files\nodejs\npm.cmd') { 'C:\Program Files\nodejs\npm.cmd' } else { 'npm.cmd' }
-$tarball = Get-ChildItem -LiteralPath (Join-Path $repoRoot 'mcp-servers\rea') -Filter 'rea-agents-*.tgz' -ErrorAction SilentlyContinue | Sort-Object Name -Descending | Select-Object -First 1
+if ($WithRea) {
+  $npmCmd = if (Test-Path 'C:\Program Files\nodejs\npm.cmd') { 'C:\Program Files\nodejs\npm.cmd' } else { 'npm.cmd' }
+  $tarball = Get-ChildItem -LiteralPath (Join-Path $repoRoot 'mcp-servers\rea') -Filter 'rea-agents-*.tgz' -ErrorAction SilentlyContinue | Sort-Object Name -Descending | Select-Object -First 1
 
-if (-not $LatestOnline -and $tarball) {
-  Write-Host "Installing REA MCP server from bundled local package: $($tarball.Name)"
-  & $npmCmd install -g $tarball.FullName --offline 2>&1 | Out-Host
-  if ($LASTEXITCODE -ne 0) {
-    Write-Host 'Retrying bundled tarball install with online fallback for optional peer deps...'
-    & $npmCmd install -g $tarball.FullName 2>&1 | Out-Host
-    if ($LASTEXITCODE -ne 0) { throw "npm install -g $($tarball.Name) failed" }
+  if (-not $LatestOnline -and $tarball) {
+    Write-Host "Installing REA MCP server from bundled local package: $($tarball.Name)"
+    & $npmCmd install -g $tarball.FullName --offline 2>&1 | Out-Host
+    if ($LASTEXITCODE -ne 0) {
+      Write-Host 'Retrying bundled tarball install with online fallback for optional peer deps...'
+      & $npmCmd install -g $tarball.FullName 2>&1 | Out-Host
+      if ($LASTEXITCODE -ne 0) { throw "npm install -g $($tarball.Name) failed" }
+    }
+  } else {
+    Write-Host 'Installing latest rea-agents from npm registry...'
+    & $npmCmd install -g rea-agents@latest 2>&1 | Out-Host
+    if ($LASTEXITCODE -ne 0) { throw 'npm install -g rea-agents@latest failed' }
   }
-} else {
-  Write-Host 'Installing latest rea-agents from npm registry...'
-  & $npmCmd install -g rea-agents@latest 2>&1 | Out-Host
-  if ($LASTEXITCODE -ne 0) { throw 'npm install -g rea-agents@latest failed' }
 }
 
-Write-Host '[4/4] Registering REA & Uberdesigner MCP servers in Antigravity & running health check'
+Write-Host '[4/4] Registering MCP servers in Antigravity'
 New-Item -ItemType Directory -Path (Split-Path -Parent $mcpCfgPath) -Force | Out-Null
 if (-not (Test-Path -LiteralPath $mcpCfgPath) -or ((Get-Item -LiteralPath $mcpCfgPath).Length -eq 0)) {
   '{"mcpServers":{}}' | Set-Content -LiteralPath $mcpCfgPath -Encoding UTF8
 }
 
-$reaCmd = Join-Path $env:APPDATA 'npm\rea.cmd'
-if (-not (Test-Path -LiteralPath $reaCmd)) { throw "rea.cmd not found at $reaCmd" }
-Push-Location $env:USERPROFILE
-try {
-  & $reaCmd setup --client antigravity --skill=false --yes
-  & $reaCmd mcp doctor --json
-} finally {
-  Pop-Location
+if ($WithRea) {
+  $reaCmd = Join-Path $env:APPDATA 'npm\rea.cmd'
+  if (-not (Test-Path -LiteralPath $reaCmd)) { throw "rea.cmd not found at $reaCmd" }
+  Push-Location $env:USERPROFILE
+  try {
+    & $reaCmd setup --client antigravity --skill=false --yes
+    & $reaCmd mcp doctor --json
+  } finally {
+    Pop-Location
+  }
+} else {
+  Write-Host 'REA MCP left disabled by default (~1,650 tokens saved). Run .\toggle-rea-mcp.ps1 -Enable when needed.'
 }
 
 # Register Uberdesigner MCP via mcp-remote (OAuth browser login on first run)
