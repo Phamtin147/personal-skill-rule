@@ -2,6 +2,7 @@
 - **Zero Option Modals**: Do NOT call `ask_question` or present multiple-choice interactive option modals. The user prefers full automation.
 - **Autonomous Decision Making**: When multiple options, implementations, or designs exist, autonomously select the optimal and most standard solution and implement it directly. Do not ask the user to pick an option.
 - **Full Automation**: Execute commands, create/edit files, and verify changes proactively.
+- **Concrete Real-World Examples for Comparisons & Risks (100% Mandatory)**: Whenever writing technical comparisons, architecture trade-offs, problem statements, risk analyses, proposals, reports, or defense answers, **ALWAYS ground every comparison point and every risk in a concrete, realistic real-world example** (actual inputs/outputs, real device/OEM failure scenarios, actual byte/latency/error cases). Never present abstract claims or comparisons without verifiable practical examples.
 - **Concise Responses**: Keep explanations brief and clear.
 
 # Cross-OS Elevation, Package Management & CLI Discipline (Windows & Linux)
