@@ -56,7 +56,10 @@ EdgeFin uses **official Get Shit Done v1.42.3** (`.agent/` + `.planning/`):
 ### C. Backend & Web Admin MLOps (`backend/` + `web-admin/`)
 1. **FastAPI + PostgreSQL 17**: Auth (`Email + Password` + optional 6-digit PIN), Zero-Knowledge encrypted blob sync (server validates auth & stores opaque AES-256-GCM ciphertext only), versioned OTA model registry (`SHA-256`, Tier A/B targeting), and dynamic bank notification whitelist/schema registry.
 2. **Web Admin (`React + TypeScript + Tailwind`)**: Apply `Obsidian Liquid-Glass` tokens (`tokens.css`), Phosphor icons, zero emojis, and verify every UI change via live browser screenshots.
-3. **Uberdesigner MCP (`uberdesigner`) for UI/UX & Motion Craft**: Always leverage `uberdesigner` (`browse_library`, `get_template`, `text_animation`, `image_effect`, `ui_morph`, `brand_kit`) for Liquid-Glass shaders, Porcelain Light surfaces (`paper-widgets`), Glass Frost Splash (`lucid` + `focus-reveal`), Web Admin MLOps components, and defense showcase prototypes. Always clamp `pow(base, exp)` with `max(base, 1e-4)` in GLSL/Impeller shaders.
+3. **Core MCP / Plugin Stack (`Context7` + `GitHub` + `Uberdesigner`)**:
+   - **Context7 (`context7`)**: Pull live version-specific API docs for Flutter Impeller, Riverpod, FastAPI, SQLAlchemy 2.0, ObjectBox HNSW, `llama.cpp`, ONNX Runtime, and `sherpa-onnx` before coding.
+   - **GitHub (`github`)**: Review 3-member PRs, manage Phase issues, and inspect GitHub Actions CI logs directly.
+   - **Uberdesigner (`uberdesigner`)**: Leverage `browse_library`, `get_template`, `text_animation`, `image_effect`, `ui_morph`, and `brand_kit` for Liquid-Glass shaders, Porcelain Light surfaces (`paper-widgets`), Glass Frost Splash (`lucid` + `focus-reveal`), Web Admin MLOps components, and defense prototypes. Always clamp `pow(base, exp)` with `max(base, 1e-4)` in GLSL/Impeller shaders.
 
 ## 4. Verification & Git Hygiene Checklist
 - Run unit tests (`pytest` / `flutter test`) and linters (`ruff` / `dart analyze`).
