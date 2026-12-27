@@ -63,3 +63,10 @@ description: "Apply whenever working on FPT University coursework, Capstone/KLTN
 
 
 
+
+## Official FPT SP27 KLTN Timeline (`SE_AI`) — Mandatory Deadline Reminders
+- **08/01/2027 — Đề cương chi tiết** *(HĐ review nguội)*: Bài toán, mục tiêu, phạm vi, giải pháp dự kiến, sản phẩm đầu ra, tiêu chí nghiệm thu, kế hoạch thực hiện & phân công thành viên.
+- **22/01/2027 — Nộp sản phẩm Review 1** *(HĐ trực tiếp)*: Report 1 (Project Introduction), Report 2 (PMP Baseline), Report 3 (SRS), Report 4 (SDD thiết kế tổng thể).
+- **19/02/2027 — Nộp sản phẩm Review 2** *(HĐ trực tiếp)*: Report 1–3 cập nhật, Report 4 (SDD chi tiết), Report 5 (STD + test cases + kết quả ban đầu), Source Code, sản phẩm hoàn thành/tích hợp/kiểm thử chức năng cốt lõi, báo cáo tiến độ thực tế vs PMP.
+- **19/03/2027 — Nộp sản phẩm Hội đồng 1.1** *(HĐ trực tiếp)*: Sản phẩm hoàn thiện, Source Code & Software Package, Báo cáo KLTN đầy đủ (Report 1–7), kết quả kiểm thử hệ thống, Slide bảo vệ.
+- **09/04/2027 — Nộp sản phẩm Hội đồng 1.2** *(HĐ trực tiếp)*: Sản phẩm & báo cáo hoàn chỉnh sau chỉnh sửa theo nhận xét HĐ 1.1, báo cáo giải trình chỉnh sửa, hồ sơ nộp & slide bảo vệ chính thức.
