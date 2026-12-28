@@ -15,8 +15,8 @@
 - **No Hanging Subprocess Pipes**: Bound diagnostic CLI calls with short timeouts and avoid redirecting `stdout`/`stderr` directly onto shims or launchers that spawn persistent background daemons (such as `adb start-server`), which can deadlock pipe reads.
 
 # Workspace & Codebase Operations (100% Mandatory)
-- **Always Auto-Graphify First**: For ANY task (coding, tooling, scripts, configs, documentation, debugging, or analyzing), ALWAYS automatically generate or update `graphify` on the current root working directory (`folder root`) immediately as the first action. Do NOT wait for code-specific tasks or explicit user prompts.
-- **Navigate & Read via Graphify**: Always use `graphify-out/` (`graphify query "<question>"`, `graphify path "<A>" "<B>"`, `graphify explain "<concept>"`, `wiki/index.md`, or `GRAPH_REPORT.md`) before reading raw files, and run `graphify update .` after modifying code files.
+- **Smart Auto-Graphify (Multi-File Workspaces Only)**: When working inside an active workspace or multi-file codebase (≥ 5 source/doc files, or when `graphify-out/` already exists), automatically generate or update `graphify` on the workspace root before reading raw files, and run `graphify update .` after modifying code files. **Skip `graphify`** for pure Q&A, single-file tweaks, tiny scripts, or empty/scratch folders so no tokens are wasted.
+- **Navigate & Read via Graphify**: When `graphify-out/` is present, query it first (`graphify query "<question>"`, `graphify path "<A>" "<B>"`, `graphify explain "<concept>"`, `wiki/index.md`, or `GRAPH_REPORT.md`) before reading raw files. If `graphify` is not on `PATH`, fall back directly to `python -m graphify`.
 - **Token-Saving CLI Proxy (`rtk`)**: Whenever `rtk` (`rtk-ai/rtk` Rust Token Killer) is on `PATH`, prefix verbose git/test/build/listing commands (`rtk git status`, `rtk git diff`, `rtk git log`, `rtk pytest`, `rtk npm test`, `rtk flutter test`, `rtk ls`) to compress noisy CLI output by 60–90% before it enters context.
 
 # UI/UX, Frontend & Icon Standards (100% Mandatory)
