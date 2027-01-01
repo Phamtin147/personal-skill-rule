@@ -1,8 +1,8 @@
 {
   "name": "personal-skill-rule",
   "displayName": "Personal Skill & Rule Hub",
-  "version": "1.1.2",
-  "description": "Personal collection of 86 standalone agent skills (including reverse-engineer-anything / rea and edgefin-capstone), 1 compact global rule + 6 on-demand domain rules, and bundled/remote MCP servers (REA + Uberdesigner) with cross-OS bootstrap scripts.",
+  "version": "1.1.3",
+  "description": "Personal collection of 87 standalone agent skills (including local-ai-offload, reverse-engineer-anything / rea, and edgefin-capstone), 1 compact global rule + 7 on-demand domain rules, and bundled/remote MCP servers (REA + Uberdesigner) with cross-OS bootstrap scripts.",
   "logo": "assets/icons/layers.svg",
   "author": {
     "name": "Amtia(NOFACE)",
